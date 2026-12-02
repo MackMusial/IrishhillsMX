@@ -383,6 +383,51 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .date-run-list { justify-content: space-around; }
 }
 
+/* ---------- hero reel: the brand reel in the photo's slot ----------
+   The figure keeps the photo's geometry (3:2 on phones, the full right column on
+   desktop), so swapping the photo for video moves nothing. The 4:3 reel covers
+   the slot; its key content sits inside a centre-safe area, so the light crop
+   on either side never cuts type. Deep paper shows until the poster arrives. */
+.hero-reel { position: relative; background: var(--paper-deep); }
+.hero-reel-poster, .hero-reel-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+/* The poster is the video's first frame. The video stays invisible until it has
+   a frame of its own, then covers the poster for good, paused or playing. */
+.hero-reel-video { opacity: 0; }
+.hero-reel.has-frames .hero-reel-video { opacity: 1; }
+/* Pause/Play: an ink button in the corner, the same squared, condensed-label
+   button as the rest of the site, with the squeegee fill pulled across on hover. */
+.reel-toggle {
+  position: absolute; z-index: 1;
+  right: clamp(0.75rem, 2.4vw, 1.5rem); bottom: clamp(0.75rem, 2.4vw, 1.5rem);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem 0.5rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: linear-gradient(var(--paper), var(--paper)) left center / 0% 100% no-repeat var(--ink);
+  color: var(--paper);
+  font: 700 1rem/1 var(--label);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-size 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.reel-toggle[hidden] { display: none; }
+.reel-toggle:hover {
+  background-size: 100% 100%;
+  color: var(--ink);
+  transition: background-size 0.32s var(--ease-out), color 0.2s var(--ease-out) 0.08s;
+}
+.reel-toggle:active { transform: translateY(1px); }
+.reel-toggle:focus-visible { outline-color: var(--orange-lit); }
+.reel-toggle .icon { width: 1.15em; height: 1.15em; }
+.hero-reel[data-state="playing"] .icon-play,
+.hero-reel:not([data-state="playing"]) .icon-pause { display: none; }
+
 /* ---------- full-field ink sections ---------- */
 .section-green { background: var(--green); color: var(--paper); }
 .section-green .small { color: var(--on-green-soft); }

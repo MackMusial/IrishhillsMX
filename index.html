@@ -70,19 +70,30 @@
         </div>
       </div>
 
-      <!-- PHOTO: Stock photo by Alina Rubo (Unsplash). Replace images/hero-roost.webp and
-           images/hero-roost-1200.webp with a wide photo of your own track, and update the alt text. -->
-      <figure class="hero-print print print--orange">
-        <img src="images/hero-roost.webp"
-             srcset="images/hero-roost-1200.webp 1200w, images/hero-roost.webp 1800w"
+      <!-- REEL: the 15-second IrishHillsMX reel, in the slot the hero photo used to fill.
+           It's a 4:3 cut made for this slot; the source project and render steps are in reel/.
+           The poster image (the jump, which is also the video's first frame) shows first; the
+           video starts after the page has loaded and covers it from its first frame on.
+           Visitors who prefer reduced motion, or have Data Saver on, keep the poster and get a
+           Play button. Phones load the lighter 720 files and the 960px poster. -->
+      <figure class="hero-print hero-reel" data-hero-reel>
+        <img class="hero-reel-poster" src="video/hero-reel-poster.jpg"
+             srcset="video/hero-reel-poster-960.jpg 960w, video/hero-reel-poster.jpg 1440w"
              sizes="(min-width: 64em) 58vw, 100vw"
-             width="1800" height="1201"
-             alt="A motocross rider leans into a sandy hillside turn, throwing a wave of dirt off the rear wheel."
-             fetchpriority="high">
-        <img class="print-key" src="images/hero-roost.webp"
-             srcset="images/hero-roost-1200.webp 1200w, images/hero-roost.webp 1800w"
-             sizes="(min-width: 64em) 58vw, 100vw"
-             width="1800" height="1201" alt="" aria-hidden="true">
+             width="1440" height="1080" alt="" fetchpriority="high">
+        <video class="hero-reel-video" muted loop playsinline preload="none" disablepictureinpicture
+               width="1440" height="1080" aria-hidden="true">
+          <source src="video/hero-reel-720.webm" type="video/webm" media="(max-width: 47.99em)">
+          <source src="video/hero-reel-720.mp4" type="video/mp4" media="(max-width: 47.99em)">
+          <source src="video/hero-reel.webm" type="video/webm">
+          <source src="video/hero-reel.mp4" type="video/mp4">
+        </video>
+        <figcaption class="visually-hidden">A 15-second IrishHillsMX reel: the name slams in, the track map draws itself, a rider jumps in front of the sun, and the logo stamps in with "See you at the gate."</figcaption>
+        <button class="reel-toggle" type="button" data-reel-toggle hidden>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
+          <span data-reel-label>Play reel</span>
+        </button>
       </figure>
 
       <!-- Filled in from js/site-data.js: this season's five dates, next one circled -->

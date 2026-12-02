@@ -71,6 +71,15 @@ components:
   ride-row-next:
     backgroundColor: "{colors.mud-orange}"
     textColor: "{colors.press-ink}"
+  reel-toggle:
+    backgroundColor: "{colors.press-ink}"
+    textColor: "{colors.poster-paper}"
+    rounded: "{rounded.print}"
+    padding: "0.55rem 1rem 0.5rem 0.8rem"
+    height: "2.75rem"
+  reel-toggle-hover:
+    backgroundColor: "{colors.poster-paper}"
+    textColor: "{colors.press-ink}"
   status-tag:
     backgroundColor: "transparent"
     textColor: "{colors.press-ink}"
@@ -89,7 +98,7 @@ components:
 
 **Creative North Star: "The Two-Ink Race Poster"**
 
-The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed as a duotone in a single ink, with the key plate slightly out of register, so stock photos and the owners' phone snapshots all look like part of the same print run.
+The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed as a duotone in a single ink, with the key plate slightly out of register, so stock photos and the owners' phone snapshots all look like part of the same print run. The one moving part is the hero reel, and it is printed in the same two inks: the poster set in motion.
 
 The pages are dense, the way a flyer is. Heavy 2px rules divide the content instead of boxes and cards. Sections alternate between bare paper and full-bleed ink areas (green for About and Contact, black for Fees), like separate passes on the press. Practical facts sit at poster scale. A visitor should be able to read the next ride date, the guest fee and the address from across a parking lot.
 
@@ -154,7 +163,7 @@ All three typefaces are self-hosted from `fonts/`.
 The content column is `78rem` wide with a fluid side margin (`clamp(1.25rem, 4vw, 3rem)`). The sticky masthead is `4rem` tall. Vertical section padding is `clamp(4rem, 9vw, 7.5rem)`.
 
 There are three breakpoints: **phone** (below 48em), **tablet** (48em and up) and **desktop** (64em and up).
-- **Hero:** on desktop, the copy sits on the left and the duotone photo takes about 58% on the right, bleeding off the edge. On phone and tablet, the photo sits on top and the copy below it. A black band showing the five dates runs along the bottom at every size.
+- **Hero:** on desktop, the copy sits on the left and the reel takes about 58% on the right, bleeding off the edge. On phone and tablet, the reel sits on top in a 3:2 slot and the copy below it. A black band showing the five dates runs along the bottom at every size. The reel is a 4:3 cut made for this slot. It covers the slot, and its type stays inside a centre-safe area, so the light crop at any width never cuts a word.
 - **Ride list:** on phones each ride stacks: number, date, any tag, then the calendar link. Tablets use three columns: number, the date with any note under it, and the calendar link. Desktop puts each ride on one line with four columns: number, date, tag, calendar link. The next-ride row bleeds past the column edges into the margin.
 - **Fees:** one column on phones and two on tablet and up (Members, Guest riders), separated by a faint vertical rule.
 - **Track info:** on desktop, a sticky heading and portrait photo sit on the left with stacked info blocks on the right.
@@ -194,6 +203,12 @@ Fees are grouped into columns: Members and Guest riders. Each group has an orang
 ### Crew roster
 Laid out like a race-program entry list, not a grid of profile cards. Each person gets a row under a 2px paper rule, in two columns from 48em up. The row holds a square photo (5.5rem) printed as an orange duotone, the name in uppercase display type, the position as an orange label, and an optional soft note. Someone with no photo gets a dashed square with their initials. The section is filled from `js/site-data.js`.
 
+### Hero reel
+A 15-second, silent, looping reel in the hero slot, built in code in `reel/` and rendered to `video/`. It follows every rule on this page: two inks and paper, halftone instead of gradients, the site's fonts, its ease, the ink pull, the stamp, the registration shift and the circle around a date. A single upper-left sun lights all of it. The poster is the jump in front of the sun, which is also the video's first frame, so the switch from still to motion is invisible. Phones get a 960×720, 30 fps copy. The video starts only after the page has loaded.
+
+### Reel toggle
+The reel's Pause/Play control, an ink button in the slot's bottom-right corner: squared (`2px`), at least `2.75rem` tall, uppercase condensed label at 1rem with 0.07em letter-spacing, and a line icon (two bars, or a triangle). It reads **Pause reel** while playing and **Play reel** while paused. On hover a paper fill wipes across it like the other buttons. Its focus ring is lit orange, since it sits on the video.
+
 ### Placeholder tag
 Placeholder text gets a dashed underline, and a small dashed box reading "Placeholder" follows it. The tag always stays on the same line as the word before it. It is meant to be seen.
 
@@ -202,20 +217,20 @@ A sticky paper masthead with a 2px black bottom rule. It has the wordmark on the
 
 ### Motion
 There is one main animated moment, on page load:
-- The photo wipes in from the left with a clip-path over 0.95s.
-- The photo's key plate slides into near-registration.
+- The reel's poster wipes in from the left with a clip-path over 0.95s.
 - The hero copy rises into place in short staggered steps.
 - The circle draws around the next date.
+- Once the page has loaded, the reel plays. Inside it, the print moves happen at reel scale: ink pulls, stamps, the orange plate sliding into near-registration, and the circle drawn around MX. It can always be paused, and it pauses itself while scrolled out of view.
 
 A few smaller effects repeat the print idea:
-- **Lower photos print as they come into view.** The About and Track Info photos get the same left-to-right ink pull (0.9s) across their ink, photo and paper layers. The animation leaves no clip behind once it finishes. Unlike the hero, they don't shift into register: moving a layer while it's clipped opens a seam at the wipe's edge.
+- **Lower photos print as they come into view.** The About and Track Info photos get the same left-to-right ink pull (0.9s) across their ink, photo and paper layers. The animation leaves no clip behind once it finishes. They don't shift into register: moving a layer while it's clipped opens a seam at the wipe's edge.
 - **The next-ride row gets inked.** Its orange is pulled across the row (0.75s), then the "Next ride" tag stamps on (0.3s, at 0.7s).
 - **Jumps from the date band print the whole list at once**, so its entrance doesn't compete with the landing.
 - **Rows slide in as a list.** The other ride rows slide in from the left with a 60ms stagger, capped at 0.24s.
 - **Jumps show where you landed.** Tapping a date in the hero band scrolls to that row. Once the scroll lands, the row takes an orange tint that holds briefly, then fades over 1.4s.
 - **Buttons fill like a squeegee pull.** On hover, the fill wipes left to right (0.32s in, 0.16s out).
 
-Plain text sections don't animate; they simply appear. All motion uses the easing `cubic-bezier(0.16, 1, 0.3, 1)`. With reduced motion turned on, nothing moves: the page appears as the finished print, and a row you jump to keeps a static orange tint.
+Plain text sections don't animate; they simply appear. All motion uses the easing `cubic-bezier(0.16, 1, 0.3, 1)`. With reduced motion turned on, nothing moves: the page appears as the finished print, the reel shows its poster with a **Play reel** button, and a row you jump to keeps a static orange tint. Data Saver gets the same poster and button, so the video is never downloaded unasked.
 
 **The Echo Rule.** New motion repeats the print idea (an ink pull, a stamp or a registration shift) or it isn't added. A generic fade-up never gets added just to make a section appear.
 

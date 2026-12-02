@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IrishHillsMX reel · preview</title>
+  <!-- GSAP from npm, resolved without a bundler -->
+  <script type="importmap">
+    { "imports": { "gsap": "./node_modules/gsap/index.js", "gsap/": "./node_modules/gsap/" } }
+  </script>
+  <style>
+    html, body { margin: 0; background: #1b1915; color: #ece3cf; font: 500 14px/1.4 system-ui, sans-serif; }
+    canvas { display: block; }
+    body.is-preview { display: grid; place-items: center; min-height: 100vh; gap: 12px; padding: 12px; box-sizing: border-box; }
+    body.is-preview canvas { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); width: auto; height: auto; }
+    #ui { display: grid; gap: 8px; width: min(960px, calc(100vw - 24px)); }
+    #ui[hidden] { display: none; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    #scrub { flex: 1; min-width: 200px; accent-color: #e0612a; }
+    button, a.fmt { background: #ece3cf; color: #1b1915; border: 0; border-radius: 2px; padding: 6px 10px; font: 700 13px/1 system-ui; cursor: pointer; text-decoration: none; }
+    a.fmt[aria-current] { background: #e0612a; }
+    #jumps button { background: #4a4337; color: #ece3cf; padding: 4px 7px; font-weight: 600; }
+    #time { font-variant-numeric: tabular-nums; min-width: 230px; }
+  </style>
+</head>
+<body>
+  <canvas id="reel" aria-label="IrishHillsMX reel"></canvas>
+  <div id="ui" hidden>
+    <div class="row">
+      <button id="play" type="button">Pause</button>
+      <input id="scrub" type="range" min="0" max="15000" step="1" aria-label="Time">
+      <span id="time"></span>
+    </div>
+    <div class="row">
+      <a class="fmt" data-format="wide">16:9</a>
+      <a class="fmt" data-format="hero">4:3 hero</a>
+      <a class="fmt" data-format="vertical">9:16</a>
+      <label><input id="blur" type="checkbox"> motion blur (slow)</label>
+      <label><input id="sound" type="checkbox"> sound</label>
+      <span>Space play/pause · ←/→ frame · Shift ×10</span>
+    </div>
+    <div class="row" id="jumps"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

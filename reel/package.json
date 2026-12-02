@@ -1,0 +1,25 @@
+{
+  "name": "irishhillsmx-reel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "15-second motion graphics reel for IrishHillsMX, built in code (Canvas 2D + GSAP), rendered in headless Chrome and encoded with ffmpeg.",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/serve.mjs --open",
+    "render": "node tools/render.mjs",
+    "render:wide": "node tools/render.mjs --format wide",
+    "render:hero": "node tools/render.mjs --format hero --no-audio",
+    "render:vertical": "node tools/render.mjs --format vertical --no-audio",
+    "encode": "node tools/encode.mjs",
+    "snap": "node tools/snap.mjs",
+    "check-track": "node tools/check-track.mjs"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "gsap": "^3.15.1",
+    "puppeteer-core": "^26.0.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}

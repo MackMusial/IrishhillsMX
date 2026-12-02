@@ -361,6 +361,52 @@
     requestAnimationFrame(function () { root.classList.add('is-printed'); });
   });
 
+  /* ---------- hero reel ----------
+     Starts only after the page has loaded, so the video never competes with the
+     page for bandwidth. Reduced motion or Data Saver: the poster stays, and the
+     button offers Play. It can always be paused (WCAG 2.2.2), and it pauses
+     itself while scrolled out of view. */
+  (function heroReel() {
+    var fig = $('[data-hero-reel]');
+    var video = fig && $('video', fig);
+    var btn = fig && $('[data-reel-toggle]', fig);
+    if (!video || !btn || typeof video.play !== 'function') return;
+    var label = $('[data-reel-label]', btn);
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var held = reduceMotion || saveData; // true while the visitor (or their settings) wants it stopped
+    var offscreen = false;
+
+    function show(playing) {
+      fig.setAttribute('data-state', playing ? 'playing' : 'paused');
+      label.textContent = playing ? 'Pause reel' : 'Play reel';
+    }
+    function play() {
+      var p = video.play();
+      // autoplay can still be refused (iOS Low Power Mode): fall back to the Play button
+      if (p && p.catch) p.catch(function () { held = true; show(false); });
+    }
+    video.addEventListener('playing', function () { fig.classList.add('has-frames'); show(true); });
+    video.addEventListener('pause', function () { if (!offscreen) show(false); });
+    btn.addEventListener('click', function () {
+      if (video.paused) { held = false; play(); }
+      else { held = true; video.pause(); }
+    });
+    show(false);
+    btn.hidden = false;
+
+    function start() { if (!held) play(); }
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var visible = entries[0].isIntersecting;
+        if (!visible && !video.paused) { offscreen = true; video.pause(); }
+        else if (visible && offscreen) { offscreen = false; if (!held) play(); }
+      }).observe(fig);
+    }
+  })();
+
   /* ---------- section reveals ---------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var targets = $all('[data-reveal]');

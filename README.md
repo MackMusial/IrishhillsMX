@@ -8,7 +8,7 @@ Open `index.html` in a browser.
 
 ## Hosting it on your own hardware
 
-The site is plain files, so any web server can serve it. Copy the whole folder (`index.html`, `css/`, `js/`, `fonts/`, `images/`) into the server's web root.
+The site is plain files, so any web server can serve it. Copy `index.html` and the `css/`, `js/`, `fonts/`, `images/` and `video/` folders into the server's web root. Leave out `reel/`: it's the source project for the video, not part of the site.
 
 - **Caddy** (simplest; sets up HTTPS on its own). In the `Caddyfile`:
   ```
@@ -24,7 +24,7 @@ Things to set up:
 - **Point your domain at your home or server IP.** Use a DNS A record. If your home IP changes, use a dynamic DNS service.
 - **Forward ports 80 and 443** on your router to the server.
 - **Use HTTPS.** Caddy does it automatically. With nginx, use certbot.
-- **Don't serve the hidden folders.** Leave `.git/` and `.impeccable/` out of the web root, or block them in the server config.
+- **Don't serve the hidden folders.** Leave `.git/`, `.impeccable/` and `reel/` out of the web root, or block them in the server config.
 
 To update the site, edit the files and copy them to the server again. Nothing needs restarting.
 
@@ -62,13 +62,32 @@ A few things are written directly in `index.html`. Search for these headings:
 - **What to bring**, and the "What to expect on a ride day" items.
 - **Merch**: currently says "Coming soon". When merch is ready, replace that text with what's for sale and how to buy it.
 
+## The video at the top of the page
+
+The big slot at the top of the page plays a 15-second IrishHillsMX reel. It has no sound.
+
+- The first thing visitors see is a still from the reel: the rider jumping in front of the sun. The video starts once the page has finished loading, so it never slows down the dates and prices.
+- Phones get a smaller, lighter copy of the video.
+- A **Pause reel** button sits in the corner of the video. The video also pauses by itself when it's scrolled out of view.
+- Visitors who have asked their device for reduced motion, or have Data Saver turned on, see the still with a **Play reel** button instead.
+
+The video files are in `video/`:
+
+| File | What it is |
+|---|---|
+| `hero-reel.webm`, `hero-reel.mp4` | The reel for computers and tablets |
+| `hero-reel-720.webm`, `hero-reel-720.mp4` | The lighter copy for phones |
+| `hero-reel-poster.jpg`, `hero-reel-poster-960.jpg` | The still shown before the video plays (the smaller one is for phones) |
+
+To change the reel itself, see [`reel/README.md`](reel/README.md). The reel is built in code; re-rendering it writes new files into `video/`, and the page picks them up with no other edits.
+
 ## Photos
 
 The site currently uses free stock photos from Unsplash. Replace them with your own track photos, keeping the same file names in `images/`:
 
 | File | Used for | Best shape |
 |---|---|---|
-| `hero-roost.webp` (1800px wide) and `hero-roost-1200.webp` (1200px wide) | Big top photo | Wide (3:2), action shot |
+| `hero-roost-1200.webp` | The preview image when the site's link is shared. It used to be the big top photo; the reel replaced it there. `hero-roost.webp` is the larger copy. | Wide, action shot |
 | `riders-corner.webp` | About section | Wide (4:3) |
 | `rider-jump.webp` | Track info section | Tall (4:5) |
 
