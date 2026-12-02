@@ -302,12 +302,12 @@
   ],
   "narrative": {
     "northStar": "The Two-Ink Race Poster",
-    "overview": "The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed as a duotone in a single ink, with the key plate slightly out of register, so stock photos and the owners' phone snapshots all look like part of the same print run.\n\nThe pages are dense, the way a flyer is. Heavy 2px rules divide the content instead of boxes and cards. Sections alternate between bare paper and full-bleed ink areas (green for About and Contact, black for Fees), like separate passes on the press. Practical facts sit at poster scale. A visitor should be able to read the next ride date, the guest fee and the address from across a parking lot.\n\nThe site rejects the common motocross-site template: a dark full-bleed photo, a neon orange button, and a grid of icon cards. It also never uses gradients, glass effects or soft drop shadows.",
+    "overview": "The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed in the black press ink alone, the way a race program prints its rider photos, so stock photos and the owners' phone snapshots all look like part of the same print run. Photos never take an orange or green cast: the spot inks belong to the type, rules and fields.\n\nThe pages are dense, the way a flyer is. Heavy 2px rules divide the content instead of boxes and cards. Sections alternate between bare paper and full-bleed ink areas (green for About and Contact, black for Fees), like separate passes on the press. Practical facts sit at poster scale. A visitor should be able to read the next ride date, the guest fee and the address from across a parking lot.\n\nThe site rejects the common motocross-site template: a dark full-bleed photo, a neon orange button, and a grid of icon cards. It also never uses gradients, glass effects or soft drop shadows.",
     "keyCharacteristics": [
       "Paper background, black text, two spot inks, and nothing else.",
       "Display type that is condensed, heavy and stacked; body text that is plain and readable.",
       "Rules and full-bleed colour blocks give the page structure. There are no cards.",
-      "Photos are one-ink duotones with a slight misregistration.",
+      "Photos are printed in black ink on the paper, like a race program. No colour cast.",
       "Unknown facts are labelled visibly with dashed Placeholder tags rather than hidden."
     ],
     "rules": [
@@ -344,7 +344,7 @@
     ],
     "dos": [
       "**Do** keep every colour within the two spot inks, black and paper.",
-      "**Do** print new photos as one-ink duotones in orange or green, and keep the slight key-plate offset.",
+      "**Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast.",
       "**Do** use 2px rules and full-bleed ink areas to divide content.",
       "**Do** keep ride dates and fee amounts on one line at poster scale, and change the layout when they don't fit.",
       "**Do** mark every unconfirmed fact with the dashed Placeholder treatment.",

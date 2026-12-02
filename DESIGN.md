@@ -98,7 +98,7 @@ components:
 
 **Creative North Star: "The Two-Ink Race Poster"**
 
-The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed as a duotone in a single ink, with the key plate slightly out of register, so stock photos and the owners' phone snapshots all look like part of the same print run. The one moving part is the hero reel, and it is printed in the same two inks: the poster set in motion.
+The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed in the black press ink alone, the way a race program prints its rider photos, so stock photos and the owners' phone snapshots all look like part of the same print run. Photos never take an orange or green cast: the spot inks belong to the type, rules and fields. The one moving part is the hero reel, and it is printed in the same two inks: the poster set in motion.
 
 The pages are dense, the way a flyer is. Heavy 2px rules divide the content instead of boxes and cards. Sections alternate between bare paper and full-bleed ink areas (green for About and Contact, black for Fees), like separate passes on the press. Practical facts sit at poster scale. A visitor should be able to read the next ride date, the guest fee and the address from across a parking lot.
 
@@ -108,7 +108,7 @@ The site rejects the common motocross-site template: a dark full-bleed photo, a 
 - Paper background, black text, two spot inks, and nothing else.
 - Display type that is condensed, heavy and stacked; body text that is plain and readable.
 - Rules and full-bleed colour blocks give the page structure. There are no cards.
-- Photos are one-ink duotones with a slight misregistration.
+- Photos are printed in black ink on the paper, like a race program. No colour cast.
 - Unknown facts are labelled visibly with dashed Placeholder tags rather than hidden.
 
 ## Colors
@@ -116,12 +116,12 @@ The site rejects the common motocross-site template: a dark full-bleed photo, a 
 The palette is two spot inks and black on uncoated paper. Every colour should look like it was printed rather than lit.
 
 ### Primary
-- **Mud Orange** (`mud-orange`): the main spot ink. It is used for primary buttons, the highlighted next-ride row, the circle around the next date, text highlights, and orange duotone photos. Black text on it has 4.9:1 contrast.
+- **Mud Orange** (`mud-orange`): the main spot ink. It is used for primary buttons, the highlighted next-ride row, the circle around the next date, and text highlights. Black text on it has 4.9:1 contrast.
 - **Mud Orange, Text Weight** (`mud-orange-text`): a darker orange for orange text and focus rings on paper (4.8:1), including the "MX" in the wordmark and the rule numbers.
 - **Mud Orange, Lit** (`mud-orange-lit`): a lighter orange for orange text and focus rings on black or green, such as fee group labels and the next date in the date band.
 
 ### Secondary
-- **Forest Green** (`forest-green`): the second spot ink. It fills the About and Contact sections and the green duotone photo.
+- **Forest Green** (`forest-green`): the second spot ink. It fills the About and Contact sections.
 - **Deep Forest** (`forest-green-deep`): a darker green tone for depth within green areas.
 
 ### Neutral
@@ -201,7 +201,7 @@ A black strip at the bottom of the hero showing the season's dates, each with a 
 Fees are grouped into columns: Members and Guest riders. Each group has an orange label, then rows with a paper-coloured label, the amount at poster scale, and a soft "per" note beside it. A short list of notes with orange dashes sits underneath. This section is filled from `js/site-data.js`.
 
 ### Crew roster
-Laid out like a race-program entry list, not a grid of profile cards. Each person gets a row under a 2px paper rule, in two columns from 48em up. The row holds a square photo (5.5rem) printed as an orange duotone, the name in uppercase display type, the position as an orange label, and an optional soft note. Someone with no photo gets a dashed square with their initials. The section is filled from `js/site-data.js`.
+Laid out like a race-program entry list, not a grid of profile cards. Each person gets a row under a 2px paper rule, in two columns from 48em up. The row holds a square photo (5.5rem) printed in black ink, the name in uppercase display type, the position as an orange label, and an optional soft note. Someone with no photo gets a dashed square with their initials. The section is filled from `js/site-data.js`.
 
 ### Hero reel
 A 15-second, silent, looping reel in the hero slot, built in code in `reel/` and rendered to `video/`. It follows every rule on this page: two inks and paper, halftone instead of gradients, the site's fonts, its ease, the ink pull, the stamp, the registration shift and the circle around a date. A single upper-left sun lights all of it. The poster is the jump in front of the sun, which is also the video's first frame, so the switch from still to motion is invisible. Phones get a 960×720, 30 fps copy. The video starts only after the page has loaded.
@@ -238,7 +238,7 @@ Plain text sections don't animate; they simply appear. All motion uses the easin
 
 ### Do:
 - **Do** keep every colour within the two spot inks, black and paper.
-- **Do** print new photos as one-ink duotones in orange or green, and keep the slight key-plate offset.
+- **Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast.
 - **Do** use 2px rules and full-bleed ink areas to divide content.
 - **Do** keep ride dates and fee amounts on one line at poster scale, and change the layout when they don't fit.
 - **Do** mark every unconfirmed fact with the dashed Placeholder treatment.

@@ -244,12 +244,16 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   html:not(.js) .nav-list { flex-wrap: wrap; }
 }
 
-/* ---------- photos printed in one spot ink ---------- */
+/* ---------- photos printed in black ink, like a race program ----------
+   The shadows take the press ink and the highlights show the paper, so any
+   colour photo (stock or phone snapshot) prints the same way. The spot inks
+   stay on the type, rules and fields; photos never take a colour cast. */
 .print {
+  --ink-color: var(--ink);
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--ink-color, var(--orange));
+  background: var(--ink-color);
 }
 .print img {
   width: 100%; height: 100%;
@@ -264,9 +268,6 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.print--orange { --ink-color: var(--orange); }
-.print--green { --ink-color: var(--green-deep); }
-.print--green::after { background: #e4dcc6; }
 
 /* hero: second ink layer (black key plate) over the orange */
 .print .print-key {

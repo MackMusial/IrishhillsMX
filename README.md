@@ -56,7 +56,7 @@ The site works out the rest on its own:
 - Upcoming rides get an **Add to calendar** link.
 - A fee marked `inHero: true` also appears next to the next ride date at the top of the page.
 - Phone and email rows stay hidden until you fill them in.
-- Crew members without a photo get a box with their initials. To add a photo, put a square image in `images/crew/` (create the folder) and set `photo:` to its path, e.g. `"images/crew/jake.webp"`. It is printed in orange like the other photos.
+- Crew members without a photo get a box with their initials. To add a photo, put a square image in `images/crew/` (create the folder) and set `photo:` to its path, e.g. `"images/crew/jake.webp"`. It is printed in black and white like the other photos.
 
 **Placeholders:** any item with `placeholder: true` shows a small dashed **Placeholder** tag on the site. When you enter the real info, change it to `placeholder: false`. The ride dates are currently samples, so set `ridesArePlaceholder: false` once the real dates are in.
 
@@ -98,4 +98,4 @@ The site currently uses free stock photos from Unsplash. Replace them with your 
 | `riders-corner.webp` | About section | Wide (4:3) |
 | `rider-jump.webp` | Track info section | Tall (4:5) |
 
-The site prints each photo in a single ink colour (orange or green) automatically, so any colour photo works. After swapping, update each photo's `alt` description in `index.html` and the photo credit line in the footer.
+The site prints each photo in black and white on the paper colour automatically, like a race program, so any colour photo works. After swapping, update each photo's `alt` description in `index.html` and the photo credit line in the footer.

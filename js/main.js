@@ -307,7 +307,7 @@
       var li = el('li', 'crew-member');
       var photo = el('div', 'crew-photo');
       if (m.photo) {
-        photo.className = 'crew-photo print print--orange';
+        photo.className = 'crew-photo print';
         var img = el('img');
         img.src = m.photo; img.alt = 'Portrait of ' + m.name; img.loading = 'lazy';
         img.width = 400; img.height = 400;
