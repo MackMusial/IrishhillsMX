@@ -113,8 +113,7 @@ window.SITE_DATA = {
      Delete the placeholder entries once the real crew is in.
      ------------------------------------------------------------------- */
   crew: [
-    { name: "Crew member name", role: "Position", note: "A short line about them.", photo: "", placeholder: true },
-    { name: "Crew member name", role: "Position", note: "", photo: "", placeholder: true },
-    { name: "Crew member name", role: "Position", note: "", photo: "", placeholder: true },
+    { name: "Jason Roe", role: "All-around track boss", note: "Works the dirt nonstop to keep it “ready for rippin’!”", photo: "images/crew/jason-roe.webp" },
+    { name: "Andrew Warner", role: "All-around track boss", note: "Helps keep the track dirt delicious.", photo: "images/crew/andrew-warner.webp" },
   ],
 };

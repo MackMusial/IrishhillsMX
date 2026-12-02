@@ -45,6 +45,7 @@ A private club track, not a public facility. Ride days are events, so the calend
 
 - Confirmed (from owner, 2026-11-25): address; fees (members $90/year plus $15 each ride; adult guest $40 flat; kids track fee below); cash only; proof of medical insurance required and shown at the gate; riders under 18 need a parent or legal guardian present or a notarized letter from a parent; separate kids track; Facebook page and group links.
 - Also confirmed: kids track $15 for non-members, free for members; riding 11:00 AM–6:00 PM; no spectator fee; merch is coming soon (no products yet).
+- Crew (2026-12-02): Jason Roe and Andrew Warner, both "All-around track boss", with portrait photos supplied for the crew section.
 - Still unconfirmed: ride dates, track description, general track rules, phone, email. No logo, no track photos, no testimonials. Do not fabricate any of these.
 - Photos: owners will supply later. Until then, verified free stock motocross imagery may be used, labeled as stock, with marked slots for real track photos.
 
