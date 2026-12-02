@@ -1,0 +1,39 @@
+# IrishHillsMX
+
+> IrishHillsMX is a private motocross track with a separate kids track at 14758 Sharon Hollow Rd, Manchester, Michigan 48158, in Michigan's Irish Hills. It isn't open to the public: riders come as members or as guest riders on scheduled ride days.
+
+Website: https://irishhillsmx.com/
+
+## Key facts
+
+- Location: 14758 Sharon Hollow Rd, Manchester, MI 48158, in Michigan's Irish Hills
+- Tracks: a main motocross track, plus a separate kids track for younger riders
+- Access: private. Ride as a member or as a guest rider. Spectators (non-riders) get in free.
+- Riding hours on ride days: 11:00 AM – 6:00 PM
+- Ride days: a handful of scheduled days from spring through fall (none in June). Current dates are on the website and in the club's Facebook group.
+
+## Rider fees (cash only at the gate)
+
+- Membership: $90 per year
+- Members: $15 each ride; kids track free
+- Guest riders: $40 adult flat fee; kids track $15 for non-members
+
+## Required at the gate
+
+- Cash for the fee
+- Proof of medical insurance
+- Riders under 18 need a parent or legal guardian with them, or a notarized letter of permission from a parent
+
+## Contact and news
+
+- [IrishHillsMX club Facebook group](https://www.facebook.com/groups/1685273218427270/): the main place for track conditions, ride days, events and changes. Questions go here too.
+- [IrishHillsMX Facebook page](https://www.facebook.com/p/Irish-Hills-MX-100054641460702/)
+- [Directions on Google Maps](https://www.google.com/maps/search/?api=1&query=14758+Sharon+Hollow+Rd%2C+Manchester%2C+MI+48158)
+
+## Website sections
+
+- [The track](https://irishhillsmx.com/#about): about the track and what a ride day is like
+- [Ride dates](https://irishhillsmx.com/#rides): the season's ride days
+- [Fees](https://irishhillsmx.com/#prices): member and guest fees
+- [Track info](https://irishhillsmx.com/#info): location, hours, gate requirements, what to bring
+- [Contact](https://irishhillsmx.com/#contact)

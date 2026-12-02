@@ -8,7 +8,7 @@ Open `index.html` in a browser.
 
 ## Hosting it on your own hardware
 
-The site is plain files, so any web server can serve it. Copy `index.html` and the `css/`, `js/`, `fonts/`, `images/` and `video/` folders into the server's web root. Leave out `reel/`: it's the source project for the video, not part of the site.
+The site is plain files, so any web server can serve it. Copy `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and the `css/`, `js/`, `fonts/`, `images/` and `video/` folders into the server's web root. Leave out `reel/`: it's the source project for the video, not part of the site.
 
 - **Caddy** (simplest; sets up HTTPS on its own). In the `Caddyfile`:
   ```
@@ -41,6 +41,13 @@ To update the site, edit the files and copy them to the server again. Nothing ne
 | Address and the Get Directions link | `location:` |
 | Facebook group and page, phone, email | `contact:` |
 | Meet the crew (names, positions, photos) | `crew:` |
+
+**Also update the copy for search engines and AI assistants** when the fees, hours, address or contact links change. Most of them don't run the page's JavaScript, so they only see these:
+- [`llms.txt`](llms.txt): a plain summary of the track for AI assistants (ChatGPT, Claude, Perplexity and others).
+- The `application/ld+json` block in the `<head>` of [`index.html`](index.html): the same facts in the format Google and Bing read.
+- [`sitemap.xml`](sitemap.xml): change `<lastmod>` to the day you made the change.
+
+[`robots.txt`](robots.txt) lets every search engine and AI crawler in (except into `reel/`) and points them at the sitemap. It doesn't need editing.
 
 The site works out the rest on its own:
 - The next upcoming ride is circled at the top of the page and highlighted in the calendar.
