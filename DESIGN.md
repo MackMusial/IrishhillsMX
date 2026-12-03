@@ -108,7 +108,7 @@ The site rejects the common motocross-site template: a dark full-bleed photo, a 
 - Paper background, black text, two spot inks, and nothing else.
 - Display type that is condensed, heavy and stacked; body text that is plain and readable.
 - Rules and full-bleed colour blocks give the page structure. There are no cards.
-- Photos are printed in black ink on the paper, like a race program. No colour cast. The one exception is the club's own track panorama, the About section's full-colour background, at the owner's request.
+- Photos are printed in black ink on the paper, like a race program. No colour cast. The exception is the club's own track photos (the About panorama and the Track info photo), which show in full colour at the owner's request.
 - Unknown facts are labelled visibly with dashed Placeholder tags rather than hidden.
 
 ## Colors
@@ -163,11 +163,11 @@ All three typefaces are self-hosted from `fonts/`.
 The content column is `78rem` wide with a fluid side margin (`clamp(1.25rem, 4vw, 3rem)`). The sticky masthead is `4rem` tall. Vertical section padding is `clamp(4rem, 9vw, 7.5rem)`.
 
 There are three breakpoints: **phone** (below 48em), **tablet** (48em and up) and **desktop** (64em and up).
-- **About:** the club's own track panorama fills the whole section as its background, in full colour, with the text on top. On desktop (64em and up), a forest-green fade covers the left side and the bottom behind the text, and the right side shows the track brightly. The photo follows the mouse anywhere in the window: right shows more of the right side of the track, left shows the left, with a little up and down. It glides after the mouse and eases back to centre when the mouse leaves. On phones and tablets, the photo stays put behind the scrolling text (a sticky image, since iPhone Safari ignores `background-attachment: fixed`) under a flat dark-green tint, and doesn't pan. Reduced motion gets the still photo.
+- **About:** the club's own track panorama, in full colour. On desktop (64em and up), it fills the whole section as its background with the text on top: a forest-green fade covers the left side and the bottom behind the text, and the right side shows the track brightly. The photo follows the mouse anywhere in the window: right shows more of the right side of the track, left shows the left, with a little up and down. It glides after the mouse and eases back to centre when the mouse leaves. Reduced motion gets the still photo. On phones and tablets (most visitors), the text sits on plain green and the panorama is a full-width frame below it, about two-thirds of the screen tall. It opens on the middle of the track, and you swipe sideways to look around (normal sideways scrolling, so it never fights the page scroll). A "Swipe to look around" hint fades after the first swipe, and a thin orange bar shows which part is in view.
 - **Hero:** on desktop, the copy sits on the left and the reel takes about 58% on the right, bleeding off the edge. On phone and tablet, the reel sits on top in a 3:2 slot and the copy below it. A black band showing the five dates runs along the bottom at every size. The reel is a 4:3 cut made for this slot. It covers the slot, and its type stays inside a centre-safe area, so the light crop at any width never cuts a word.
 - **Ride list:** on phones each ride stacks: number, date, any tag, then the calendar link. Tablets use three columns: number, the date with any note under it, and the calendar link. Desktop puts each ride on one line with four columns: number, date, tag, calendar link. The next-ride row bleeds past the column edges into the margin.
 - **Fees:** one column on phones and two on tablet and up (Members, Guest riders), separated by a faint vertical rule.
-- **Track info:** on desktop, a sticky heading and portrait photo sit on the left with stacked info blocks on the right.
+- **Track info:** on desktop, a sticky heading and portrait photo sit on the left with stacked info blocks on the right. The photo is the club's own foggy-morning shot of fresh dirt, in full colour: 4:3 on phones, cropped to 4:5 on desktop.
 
 ## Elevation & Depth
 
@@ -224,7 +224,7 @@ There is one main animated moment, on page load:
 - Once the page has loaded, the reel plays. Inside it, the print moves happen at reel scale: ink pulls, stamps, the orange plate sliding into near-registration, and the circle drawn around MX. It can always be paused, and it pauses itself while scrolled out of view.
 
 A few smaller effects repeat the print idea:
-- **Lower photos print as they come into view.** The Track Info photo gets the same left-to-right ink pull (0.9s) across their ink, photo and paper layers. The animation leaves no clip behind once it finishes. They don't shift into register: moving a layer while it's clipped opens a seam at the wipe's edge.
+- **Lower photos print as they come into view.** Any lower photo that uses the black-ink print (`print print--scroll`) gets the same left-to-right ink pull (0.9s) across its ink, photo and paper layers. The animation leaves no clip behind once it finishes. Layers don't shift into register: moving a layer while it's clipped opens a seam at the wipe's edge. The club's full-colour track photos don't use it.
 - **The next-ride row gets inked.** Its orange is pulled across the row (0.75s), then the "Next ride" tag stamps on (0.3s, at 0.7s).
 - **Jumps from the date band print the whole list at once**, so its entrance doesn't compete with the landing.
 - **Rows slide in as a list.** The other ride rows slide in from the left with a 60ms stagger, capped at 0.24s.
@@ -239,7 +239,7 @@ Plain text sections don't animate; they simply appear. All motion uses the easin
 
 ### Do:
 - **Do** keep every colour within the two spot inks, black and paper.
-- **Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast. Full colour is only for the owner's track panorama behind the About section, at their request.
+- **Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast. Full colour (the `photo` class, or the About panorama) is only for the club's own track photos, at the owner's request.
 - **Do** use 2px rules and full-bleed ink areas to divide content.
 - **Do** keep ride dates and fee amounts on one line at poster scale, and change the layout when they don't fit.
 - **Do** mark every unconfirmed fact with the dashed Placeholder treatment.
