@@ -51,6 +51,7 @@ A private club track, not a public facility. Ride days are events, so the calend
 - Crew (2026-12-03): Sam Hanlon, "Dozer operator and track assist", with a race photo cropped to a portrait (photographer's watermark cropped out).
 - Crew (2026-12-03): Jeff Musial, "Social media and track assist", and Jim Butler, "Treasurer", each with a portrait photo.
 - Crew (2026-12-03): Andy LaRou, "Club President". His photo had a Christmas background, so it was cut out and placed on a generated blue sky.
+- Track rule from owner (2026-12-03): if a rider goes down near you, stop and help, and warn other riders until a club officer arrives. Owner asked for the wording to be polished; on the site it reads "If a rider goes down near you, pull over safely and help. Warn oncoming riders until a club officer takes over."
 - Still unconfirmed: ride dates, track description, general track rules, phone, email. No logo, no track photos, no testimonials. Do not fabricate any of these.
 - Photos: owners will supply later. Until then, verified free stock motocross imagery may be used, labeled as stock, with marked slots for real track photos.
 
