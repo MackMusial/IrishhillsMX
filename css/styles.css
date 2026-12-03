@@ -437,12 +437,26 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 
 /* ---------- about ---------- */
 .about { padding-block: clamp(4rem, 9vw, 7.5rem); }
+
+/* The club's own track is the About section's background, in full colour: the
+   one photo that skips the black-ink print, at the owner's request.
+   Phones and tablets: the photo stays put behind the scrolling text (a sticky
+   image inside a figure that fills the section), under a flat dark-green tint.
+   Computers: it fills the section under a green fade on the left and bottom,
+   and js/main.js pans it with the mouse. */
+.about { position: relative; isolation: isolate; overflow: hidden; overflow: clip; }
+.about::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(20 36 24 / 0.72); }
+.about-bg { position: absolute; inset: 0; z-index: -2; background: var(--green-deep); }
+.about-bg img {
+  position: sticky; top: 0;
+  width: 100%; height: 100vh; height: 100lvh; max-height: 100%;
+  object-fit: cover; object-position: 62% 50%;
+}
 .about-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
 .about-copy { display: grid; gap: 1.1rem; align-content: start; }
 .about-copy .section-title { margin-bottom: 0.75rem; }
 .about-copy p { max-width: 60ch; color: var(--on-green-soft); }
 .about-copy .about-lead { color: var(--paper); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.45; font-weight: 500; }
-.about-print { aspect-ratio: 4 / 3; }
 .expect-title {
   font: 700 1rem/1.2 var(--label); letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--on-green-soft);
@@ -458,7 +472,15 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 }
 @media (min-width: 64em) {
   .about-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(3rem, 6vw, 6rem); }
-  .about-print { align-self: start; margin-top: 0.5rem; }
+  .about::before {
+    background:
+      linear-gradient(90deg, rgb(26 48 32 / 0.94) 0%, rgb(26 48 32 / 0.86) 40%, rgb(26 48 32 / 0.7) 50%, rgb(26 48 32 / 0.12) 70%, rgb(26 48 32 / 0) 100%),
+      linear-gradient(0deg, rgb(26 48 32 / 0.95) 0%, rgb(26 48 32 / 0.8) 30%, rgb(26 48 32 / 0) 55%);
+  }
+  .about-bg { overflow: hidden; }
+  .about-bg img { position: static; height: 100%; max-height: none; object-position: 50% 50%; }
+  /* Panning: the photo is 20% bigger than the section, leaving room to slide without showing an edge. */
+  .about-bg.is-panning img { transform: scale(1.2); will-change: transform, object-position; }
   .expect { grid-column: 1 / -1; }
   .expect-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

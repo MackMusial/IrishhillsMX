@@ -427,6 +427,71 @@
     });
   }
 
+  /* ---------- track photo pan ----------
+     On a computer, the About section's background photo follows the mouse
+     anywhere in the window: mouse toward the right of the screen shows more of
+     the right side of the track, left shows the left, and up and down shift it a
+     little. It glides after the mouse and eases back to centre when the mouse
+     leaves the window. It only runs while the section is on screen. Phones,
+     tablets and reduced motion keep the still photo (see css, ".about-bg"). */
+  (function trackPan() {
+    var fig = $('[data-pan]');
+    if (!fig || reduceMotion) return;
+    var img = $('img', fig);
+    var section = fig.parentNode;
+    var desk = window.matchMedia('(min-width: 64em) and (hover: hover) and (pointer: fine)');
+    // Sideways, the photo slides across the whole panorama (object-position uses the width the
+    // crop hides) and also shifts within its zoom. Translate ranges are % of the photo's box and
+    // stay inside the spare room the zoom leaves on each side ((zoom - 1) / 2), so no edge shows.
+    // On wide screens the crop hides little or no width, so zoom in more to keep the pan visible.
+    var RATIO = 2400 / 1351;
+    var zoom = 1.2, rangeX = 9, RANGE_Y = 3.5;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, onScreen = false;
+
+    function measure() {
+      var r = section.getBoundingClientRect();
+      var hidden = (Math.max(r.width, r.height * RATIO) - r.width) / 2 / r.width; // share of width cropped off each side
+      if (hidden >= 0.06) { zoom = 1.2; rangeX = 9; } else { zoom = 1.3; rangeX = 13; }
+    }
+    function apply() {
+      img.style.objectPosition = (50 + cx * 50).toFixed(2) + '% 50%';
+      img.style.transform = 'translate3d(' + (-cx * rangeX).toFixed(3) + '%,' + (-cy * RANGE_Y).toFixed(3) + '%,0) scale(' + zoom + ')';
+    }
+    function draw() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      apply();
+      raf = (onScreen && (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005)) ? requestAnimationFrame(draw) : 0;
+    }
+    function aim(x, y) {
+      tx = x; ty = y;
+      if (!raf && onScreen && desk.matches) raf = requestAnimationFrame(draw);
+    }
+    function setMode() {
+      fig.classList.toggle('is-panning', desk.matches);
+      if (desk.matches) { measure(); apply(); }
+      else { img.style.transform = ''; img.style.objectPosition = ''; tx = ty = cx = cy = 0; }
+    }
+    setMode();
+    if (desk.addEventListener) desk.addEventListener('change', setMode);
+    window.addEventListener('resize', function () { if (desk.matches) { measure(); apply(); } });
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !desk.matches) return;
+      aim((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+    }, { passive: true });
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) aim(0, 0); });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen && desk.matches) { measure(); aim(tx, ty); }
+      }).observe(section);
+    } else {
+      onScreen = true;
+    }
+  })();
+
   /* ---------- date band: show where a jump lands ---------- */
   (function jumpFeedback() {
     var band = $('[data-date-run-list]');
