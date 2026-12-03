@@ -628,7 +628,7 @@ a.ride-cal:hover { color: var(--orange-text); }
 .crew-name { font: 900 clamp(1.9rem, 1.4rem + 2vw, 2.6rem)/0.95 var(--display); text-transform: uppercase; }
 .crew-name .ph-tag { font-size: 0.72rem; vertical-align: 0.6em; }
 .crew-role { font: 700 1rem/1.2 var(--label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-lit); margin-top: 0.35rem; }
-.crew-note { color: var(--on-green-soft); margin-top: 0.35rem; max-width: 52ch; }
+.crew-note { font: 700 1rem/1.2 var(--label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-lit); margin-top: 0.35rem; max-width: 52ch; }
 @media (min-width: 48em) {
   .crew-list { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4rem); }
 }
