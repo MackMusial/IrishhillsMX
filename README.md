@@ -95,7 +95,7 @@ The site currently uses free stock photos from Unsplash. Replace them with your 
 | File | Used for | Best shape |
 |---|---|---|
 | `hero-roost-1200.webp` | The preview image when the site's link is shared. It used to be the big top photo; the reel replaced it there. `hero-roost.webp` is the larger copy. | Wide, action shot |
-| `riders-corner.webp` | About section | Wide (4:3) |
+| `track-overview.webp` | About section. This is the club's own track photo, not stock. On a computer it pans as the mouse moves over it. | Wide panorama (16:9 or wider) |
 | `rider-jump.webp` | Track info section | Tall (4:5) |
 
 The site prints each photo in black and white on the paper colour automatically, like a race program, so any colour photo works. After swapping, update each photo's `alt` description in `index.html` and the photo credit line in the footer.

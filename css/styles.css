@@ -817,6 +817,12 @@ a.ride-cal:hover { color: var(--orange-text); }
   to   { clip-path: inset(0 0 0 0); }
 }
 
+/* Track photo: on a computer, the photo pans toward the mouse so visitors can
+   look around the track. It is slightly larger than its frame, and js/main.js
+   eases its position after the pointer. Touch screens and reduced motion keep
+   the plain, centred print. */
+.motion .print--pan.is-panning img { transform: scale(1.1); will-change: transform, object-position; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .ride:target:not(.is-next) { background-color: color-mix(in srgb, var(--orange) 25%, transparent); }

@@ -427,6 +427,38 @@
     });
   }
 
+  /* ---------- track photo pan ----------
+     The about photo is a wide panorama in a 4:3 frame. Moving the mouse over it
+     slides the photo toward the pointer (sideways across the whole panorama,
+     a little up and down), easing after the pointer so it glides. Leaving the
+     photo eases it back to centre. Mouse and trackpad only, never with reduced motion. */
+  (function trackPan() {
+    var fig = $('[data-pan]');
+    if (!fig || reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var img = $('img', fig);
+    if (!img) return;
+    fig.classList.add('is-panning');
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function draw() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      img.style.objectPosition = (50 + cx * 50).toFixed(2) + '% 50%';
+      img.style.transform = 'translate3d(0,' + (-cy * 4).toFixed(2) + '%,0) scale(1.1)';
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(draw);
+      else raf = 0;
+    }
+    function aim(x, y) {
+      tx = x; ty = y;
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    fig.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = fig.getBoundingClientRect();
+      aim(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+    });
+    fig.addEventListener('pointerleave', function () { aim(0, 0); });
+  })();
+
   /* ---------- date band: show where a jump lands ---------- */
   (function jumpFeedback() {
     var band = $('[data-date-run-list]');
