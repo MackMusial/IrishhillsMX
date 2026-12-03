@@ -322,7 +322,7 @@
       var body = el('div', 'crew-body');
       var name = el('h3', 'crew-name');
       fill(name, m.name || '', !!m.placeholder);
-      body.appendChild(el('p', 'crew-role', m.role || ''));
+      if (m.role) body.appendChild(el('p', 'crew-role', m.role));
       body.insertBefore(name, body.firstChild);
       if (m.note) body.appendChild(el('p', 'crew-note', m.note));
       li.appendChild(body);

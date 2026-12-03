@@ -113,7 +113,9 @@ window.SITE_DATA = {
      Delete the placeholder entries once the real crew is in.
      ------------------------------------------------------------------- */
   crew: [
-    { name: "Jason Roe", role: "All-around track boss", note: "Works the dirt nonstop to keep it “ready for rippin’!”", photo: "images/crew/jason-roe.webp" },
+    { name: "Jason Roe", role: "all around track boss who works the dirt non stop to keep it “ready for rippin!”", note: "", photo: "images/crew/jason-roe.webp" },
     { name: "Andrew Warner", role: "All-around track boss", note: "Helps keep the track dirt delicious.", photo: "images/crew/andrew-warner.webp" },
+    { name: "Al Remick", role: "", note: "He does it all for the club.  Nuff said.", photo: "images/crew/al-remick.webp" },
+    { name: "Sam Hanlon", role: "Dozer operator and track assist", note: "", photo: "images/crew/sam-hanlon.webp" },
   ],
 };
