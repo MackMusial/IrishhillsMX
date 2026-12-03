@@ -115,5 +115,6 @@ window.SITE_DATA = {
   crew: [
     { name: "Jason Roe", role: "All-around track boss", note: "Works the dirt nonstop to keep it “ready for rippin’!”", photo: "images/crew/jason-roe.webp" },
     { name: "Andrew Warner", role: "All-around track boss", note: "Helps keep the track dirt delicious.", photo: "images/crew/andrew-warner.webp" },
+    { name: "Al Remick", role: "", note: "He does it all for the club.  Nuff said.", photo: "images/crew/al-remick.webp" },
   ],
 };
