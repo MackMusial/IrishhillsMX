@@ -117,5 +117,7 @@ window.SITE_DATA = {
     { name: "Andrew Warner", role: "All-around track boss", note: "Helps keep the track dirt delicious.", photo: "images/crew/andrew-warner.webp" },
     { name: "Al Remick", role: "", note: "He does it all for the club.  Nuff said.", photo: "images/crew/al-remick.webp" },
     { name: "Sam Hanlon", role: "Dozer operator and track assist", note: "", photo: "images/crew/sam-hanlon.webp" },
+    { name: "Jeff Musial", role: "Social media and track assist", note: "", photo: "images/crew/jeff-musial.webp" },
+    { name: "Jim Butler", role: "Treasurer", note: "", photo: "images/crew/jim-butler.webp" },
   ],
 };

@@ -49,6 +49,7 @@ A private club track, not a public facility. Ride days are events, so the calend
 - Crew (2026-12-03): Al Remick, no position given, note "He does it all for the club.  Nuff said." (owner's wording, keep word for word), with a portrait photo.
 - Jason Roe title (2026-12-03, owner's wording, keep word for word): "all around track boss who works the dirt non stop to keep it “ready for rippin!”"
 - Crew (2026-12-03): Sam Hanlon, "Dozer operator and track assist", with a race photo cropped to a portrait (photographer's watermark cropped out).
+- Crew (2026-12-03): Jeff Musial, "Social media and track assist", and Jim Butler, "Treasurer", each with a portrait photo.
 - Still unconfirmed: ride dates, track description, general track rules, phone, email. No logo, no track photos, no testimonials. Do not fabricate any of these.
 - Photos: owners will supply later. Until then, verified free stock motocross imagery may be used, labeled as stock, with marked slots for real track photos.
 
