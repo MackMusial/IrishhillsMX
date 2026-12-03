@@ -90,12 +90,12 @@ To change the reel itself, see [`reel/README.md`](reel/README.md). The reel is b
 
 ## Photos
 
-The site currently uses free stock photos from Unsplash. Replace them with your own track photos, keeping the same file names in `images/`:
+The About and Track info photos are the club's own, shown in full colour. The link-preview image is still a free stock photo from Unsplash. To swap a photo, keep the same file name in `images/`:
 
 | File | Used for | Best shape |
 |---|---|---|
 | `hero-roost-1200.webp` | The preview image when the site's link is shared. It used to be the big top photo; the reel replaced it there. `hero-roost.webp` is the larger copy. | Wide, action shot |
-| `track-overview.webp` | The About section's full-colour background. This is the club's own track photo, not stock. On a computer it pans with the mouse; on phones it stays put behind the scrolling text. | Wide panorama (16:9 or wider), about 2400px wide |
-| `rider-jump.webp` | Track info section | Tall (4:5) |
+| `track-overview.webp` | About section, in full colour. The club's own panorama from the hill. On a computer it's the section background and pans with the mouse; on phones it's a frame you swipe sideways to look around. | Wide panorama (16:9 or wider), about 2400px wide |
+| `track-fog.webp` | Track info section, in full colour. The club's own photo of fresh dirt on a foggy morning. Shown 4:3 on phones and cropped tall (4:5) on computers. | Landscape 4:3 |
 
-The site prints each photo in black and white on the paper colour automatically, like a race program, so any colour photo works. After swapping, update each photo's `alt` description in `index.html` and the photo credit line in the footer.
+The crew photos print in black ink on the paper colour automatically, like a race program. The club's own track photos show in full colour. After swapping a photo, update its `alt` description in `index.html`, and the photo credit line in the footer if it was stock. If a phone photo comes out sideways or upside down, apply its orientation tag when exporting (the photo is stored rotated with a tag that says how to turn it).

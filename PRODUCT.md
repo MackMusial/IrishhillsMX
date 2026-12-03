@@ -53,7 +53,7 @@ A private club track, not a public facility. Ride days are events, so the calend
 - Crew (2026-12-03): Andy LaRou, "Club President". His photo had a Christmas background, so it was cut out and placed on a generated blue sky.
 - Track rule from owner (2026-12-03): if a rider goes down near you, stop and help, and warn other riders until a club officer arrives. Owner asked for the wording to be polished; on the site it reads "If a rider goes down near you, pull over safely and help. Warn oncoming riders until a club officer takes over."
 - Track rules (2026-12-03): owner removed the placeholder note, so the listed track rules stand as the site's rules.
-- Still unconfirmed: ride dates, track description, phone, email. No logo, no testimonials. One real track photo so far (2026-12-03): the panorama from the hill, used as the About section's full-colour background in place of the stock photo. Do not fabricate any of these.
+- Still unconfirmed: ride dates, track description, phone, email. No logo, no testimonials. Real track photos (2026-12-03): a sunny panorama from the hill (About: desktop background with mouse pan, phone swipe-to-look-around frame) and fresh dirt on a foggy morning (Track info). Both replace stock photos and show in full colour. An earlier evening panorama from the same hill was replaced by the sunny one at the owner's request. Most visitors are on phones, so phone layouts come first. Do not fabricate any of these.
 - Photos: owners will supply later. Until then, verified free stock motocross imagery may be used, labeled as stock, with marked slots for real track photos.
 
 ## Product Principles

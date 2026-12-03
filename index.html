@@ -143,12 +143,11 @@
 
     <!-- ============================== ABOUT ============================== -->
     <section class="about section-green" id="about" aria-labelledby="about-title">
-      <!-- PHOTO: The club's own track, seen from the hill, in full colour as the section's background.
-           Computers: green fade on the left and bottom, and the photo pans with the mouse (js/main.js, "track photo pan").
-           Phones and tablets: the photo stays put behind the scrolling text, darkened. -->
-      <figure class="about-bg" data-pan>
-        <img src="images/track-overview.webp" width="2400" height="1351" loading="lazy"
-             alt="The IrishHillsMX track seen from the top of the hill on a sunny evening: groomed dirt turns and berms wind through mowed grass, with woods all around and a tractor working the track.">
+      <!-- PHOTO: The club's own track, seen from the hill (images/track-overview.webp), in full colour.
+           Computers: it's the section's background, under a green fade, and pans with the mouse (js/main.js, "track photo pan").
+           Phones and tablets: the text sits on plain green and the photo is in the swipe-to-look-around frame below the text. -->
+      <figure class="about-bg" data-pan aria-hidden="true">
+        <img src="images/track-overview.webp" width="2400" height="1351" loading="lazy" alt="">
       </figure>
       <div class="wrap about-grid">
         <div class="about-copy">
@@ -157,6 +156,16 @@
           <p>Next to the main track there's a separate kids track, so the whole family has somewhere to ride, from first laps to years of racing. Track conditions, events and any changes are posted in the club's <a href="https://www.facebook.com/groups/1685273218427270/" data-group-link>Facebook group</a>.</p>
           <p class="ph-block"><span class="ph">Add a short description of the main track and the kids track here: length, layout, jumps and <span class="ph-end">soil. <span class="ph-tag">Placeholder</span></span></span></p>
         </div>
+
+        <!-- Phones and tablets: swipe sideways to look around the track (js/main.js, "look around"). -->
+        <figure class="look" data-look>
+          <div class="look-scroll" tabindex="0" role="region" aria-label="Track photo. Scroll sideways to look around the track.">
+            <img src="images/track-overview.webp" width="2400" height="1351" loading="lazy"
+                 alt="The IrishHillsMX track seen from the top of the hill on a sunny day: dirt turns and a long sweeper wind through mowed grass under a blue sky with white clouds, with woods all around.">
+          </div>
+          <span class="look-hint" aria-hidden="true"><span>&larr;</span> Swipe to look around <span>&rarr;</span></span>
+          <span class="look-bar" aria-hidden="true"><span class="look-bar-fill"></span></span>
+        </figure>
 
         <div class="expect">
           <h3 class="expect-title">What to expect on a ride day</h3>
@@ -224,10 +233,10 @@
       <div class="wrap info-grid">
         <div class="info-aside">
           <h2 class="section-title" id="info-title">Know before you go</h2>
-          <!-- PHOTO: Stock photo by Andraz Lazic (Unsplash). Replace images/rider-jump.webp with a photo from your track. -->
-          <figure class="info-print print print--scroll" data-reveal>
-            <img src="images/rider-jump.webp" width="1400" height="1750" loading="lazy"
-                 alt="A rider on a red dirt bike flies over a jump as other riders follow and spectators watch from the fence line.">
+          <!-- PHOTO: The club's own track on a foggy morning (images/track-fog.webp), in full colour. -->
+          <figure class="info-print photo">
+            <img src="images/track-fog.webp" width="1600" height="1200" loading="lazy"
+                 alt="Freshly worked dirt on the IrishHillsMX track on a foggy morning, leading up to the track shed with bare trees behind.">
           </figure>
         </div>
 
@@ -348,7 +357,7 @@
     <div class="wrap footer-inner">
       <p class="wordmark wordmark--footer">IrishHills<span>MX</span></p>
       <p>&copy; <span data-year>2026</span> IrishHillsMX. Riding motorcycles is dangerous. Ride within your ability.</p>
-      <p class="small">Stock photos: Alina Rubo and Andraz Lazic on Unsplash.</p>
+      <p class="small">Link preview photo: Alina Rubo on Unsplash.</p>
       <p class="dev-credit"><span class="dev-credit-tag">Dev</span> Site built by mackmusial. View my work at mackmusial.com</p>
     </div>
   </footer>

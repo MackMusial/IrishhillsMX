@@ -269,6 +269,10 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   pointer-events: none;
 }
 
+/* The club's own track photos show in full colour, at the owner's request. */
+.photo { overflow: hidden; background: var(--paper-deep); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 /* hero: second ink layer (black key plate) over the orange */
 .print .print-key {
   position: absolute; inset: 0;
@@ -438,21 +442,35 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 /* ---------- about ---------- */
 .about { padding-block: clamp(4rem, 9vw, 7.5rem); }
 
-/* The club's own track is the About section's background, in full colour: the
-   one photo that skips the black-ink print, at the owner's request.
-   Phones and tablets: the photo stays put behind the scrolling text (a sticky
-   image inside a figure that fills the section), under a flat dark-green tint.
-   Computers: it fills the section under a green fade on the left and bottom,
+/* The club's own track photo, in full colour (the owner's real photos skip the black-ink print).
+   Phones and tablets: the text sits on plain green, and the photo is a full-width frame below
+   it that you swipe sideways to look around the track (js/main.js, "look around").
+   Computers: the photo is the section's background under a green fade on the left and bottom,
    and js/main.js pans it with the mouse. */
 .about { position: relative; isolation: isolate; overflow: hidden; overflow: clip; }
-.about::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(20 36 24 / 0.72); }
-.about-bg { position: absolute; inset: 0; z-index: -2; background: var(--green-deep); }
-.about-bg img {
-  position: sticky; top: 0;
-  width: 100%; height: 100vh; height: 100lvh; max-height: 100%;
-  object-fit: cover; object-position: 62% 50%;
+.about-bg { display: none; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4rem); }
+
+.look { position: relative; min-width: 0; margin-inline: calc(var(--gutter) * -1); background: var(--green-deep); }
+.look-scroll {
+  width: 100%; height: min(30rem, 68vh);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-.about-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.look-scroll::-webkit-scrollbar { display: none; }
+.look-scroll:focus-visible { outline-offset: -4px; }
+.look-scroll img { display: block; height: 100%; width: auto; max-width: none; }
+.look-hint {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  display: inline-flex; gap: 0.6rem; align-items: center; white-space: nowrap; pointer-events: none;
+  font: 700 0.95rem/1 var(--label); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--paper); background: rgb(27 25 21 / 0.72); padding: 0.7rem 1rem 0.65rem; border-radius: 2px;
+  transition: opacity 0.4s;
+}
+.look-hint span { color: var(--orange-lit); font-size: 1.1rem; }
+.look.is-moved .look-hint { opacity: 0; }
+.look-bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0.6rem; height: 4px; background: rgb(236 227 207 / 0.35); pointer-events: none; }
+.look-bar-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: var(--orange-lit); }
 .about-copy { display: grid; gap: 1.1rem; align-content: start; }
 .about-copy .section-title { margin-bottom: 0.75rem; }
 .about-copy p { max-width: 60ch; color: var(--on-green-soft); }
@@ -472,13 +490,15 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 }
 @media (min-width: 64em) {
   .about-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(3rem, 6vw, 6rem); }
+  .look { display: none; }
   .about::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
       linear-gradient(90deg, rgb(26 48 32 / 0.94) 0%, rgb(26 48 32 / 0.86) 40%, rgb(26 48 32 / 0.7) 50%, rgb(26 48 32 / 0.12) 70%, rgb(26 48 32 / 0) 100%),
       linear-gradient(0deg, rgb(26 48 32 / 0.95) 0%, rgb(26 48 32 / 0.8) 30%, rgb(26 48 32 / 0) 55%);
   }
-  .about-bg { overflow: hidden; }
-  .about-bg img { position: static; height: 100%; max-height: none; object-position: 50% 50%; }
+  .about-bg { display: block; position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--green-deep); }
+  .about-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   /* Panning: the photo is 20% bigger than the section, leaving room to slide without showing an edge. */
   .about-bg.is-panning img { transform: scale(1.2); will-change: transform, object-position; }
   .expect { grid-column: 1 / -1; }
@@ -680,7 +700,7 @@ a.ride-cal:hover { color: var(--orange-text); }
 .info-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
 .info-aside { display: grid; gap: 2rem; align-content: start; }
 .info-print { aspect-ratio: 4 / 3; }
-.info-print img { object-position: 50% 40%; }
+.info-print img { object-position: 58% 60%; }
 .info-body { display: grid; gap: clamp(2.5rem, 4vw, 3.25rem); }
 .info-block { border-top: 2px solid var(--ink); padding-top: 1rem; display: grid; gap: 0.9rem; }
 .info-block h3 { font: 900 clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem)/1 var(--display); text-transform: uppercase; }

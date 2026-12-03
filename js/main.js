@@ -492,6 +492,35 @@
     }
   })();
 
+  /* ---------- look around (phones and tablets) ----------
+     The track panorama in the About section is wider than the phone. It opens on
+     the middle of the track; swiping sideways looks around it. The hint fades
+     after the first swipe, and the orange bar shows which part is in view. */
+  (function lookAround() {
+    var fig = $('[data-look]');
+    if (!fig) return;
+    var sc = $('.look-scroll', fig), img = $('img', sc), fill = $('.look-bar-fill', fig);
+    var start = null;
+    function bar() {
+      var max = sc.scrollWidth - sc.clientWidth;
+      var shown = sc.scrollWidth ? sc.clientWidth / sc.scrollWidth : 1;
+      fill.style.width = (shown * 100) + '%';
+      fill.style.left = (max > 0 ? (sc.scrollLeft / max) * (1 - shown) * 100 : 0) + '%';
+    }
+    function centre() {
+      if (!sc.clientWidth) return; // hidden on computers
+      sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+      start = sc.scrollLeft;
+      bar();
+    }
+    if (img.complete && img.naturalWidth) centre(); else img.addEventListener('load', centre);
+    sc.addEventListener('scroll', function () {
+      bar();
+      if (start !== null && Math.abs(sc.scrollLeft - start) > 24) fig.classList.add('is-moved');
+    }, { passive: true });
+    window.addEventListener('resize', bar);
+  })();
+
   /* ---------- date band: show where a jump lands ---------- */
   (function jumpFeedback() {
     var band = $('[data-date-run-list]');
