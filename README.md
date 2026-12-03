@@ -65,7 +65,7 @@ The site works out the rest on its own:
 A few things are written directly in `index.html`. Search for these headings:
 - **"Add a short description of the main track and the kids track"** in the About section. Replace it with a real description.
 - **Required at the gate**: cash only, proof of medical insurance, and the parent, guardian or notarized-letter rule for riders under 18. These are confirmed.
-- **Track rules**: common motocross rules that the owners still need to confirm. Edit them, then delete the "Placeholder" note above the list.
+- **Track rules**: the list in `index.html`, under "Track rules".
 - **What to bring**, and the "What to expect on a ride day" items.
 - **Merch**: currently says "Coming soon". When merch is ready, replace that text with what's for sale and how to buy it.
 
