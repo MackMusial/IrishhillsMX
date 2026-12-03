@@ -116,5 +116,6 @@ window.SITE_DATA = {
     { name: "Jason Roe", role: "all around track boss who works the dirt non stop to keep it “ready for rippin!”", note: "", photo: "images/crew/jason-roe.webp" },
     { name: "Andrew Warner", role: "All-around track boss", note: "Helps keep the track dirt delicious.", photo: "images/crew/andrew-warner.webp" },
     { name: "Al Remick", role: "", note: "He does it all for the club.  Nuff said.", photo: "images/crew/al-remick.webp" },
+    { name: "Sam Hanlon", role: "Dozer operator and track assist", note: "", photo: "images/crew/sam-hanlon.webp" },
   ],
 };
