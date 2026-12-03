@@ -108,7 +108,7 @@ The site rejects the common motocross-site template: a dark full-bleed photo, a 
 - Paper background, black text, two spot inks, and nothing else.
 - Display type that is condensed, heavy and stacked; body text that is plain and readable.
 - Rules and full-bleed colour blocks give the page structure. There are no cards.
-- Photos are printed in black ink on the paper, like a race program. No colour cast.
+- Photos are printed in black ink on the paper, like a race program. No colour cast. The one exception is the club's own track panorama in the About section, which the owner asked to show in full colour (`print--color`).
 - Unknown facts are labelled visibly with dashed Placeholder tags rather than hidden.
 
 ## Colors
@@ -238,7 +238,7 @@ Plain text sections don't animate; they simply appear. All motion uses the easin
 
 ### Do:
 - **Do** keep every colour within the two spot inks, black and paper.
-- **Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast.
+- **Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast. Full colour (`print--color`) is only for the owner's track panorama, at their request.
 - **Do** use 2px rules and full-bleed ink areas to divide content.
 - **Do** keep ride dates and fee amounts on one line at poster scale, and change the layout when they don't fit.
 - **Do** mark every unconfirmed fact with the dashed Placeholder treatment.

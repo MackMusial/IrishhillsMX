@@ -269,6 +269,12 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   pointer-events: none;
 }
 
+/* The club's own track photo is the one exception: shown in full colour, at the
+   owner's request, so the real grass and dirt come through. No ink or paper layers. */
+.print--color { background: transparent; }
+.print--color img { filter: none; mix-blend-mode: normal; }
+.print--color::after { content: none; }
+
 /* hero: second ink layer (black key plate) over the orange */
 .print .print-key {
   position: absolute; inset: 0;
