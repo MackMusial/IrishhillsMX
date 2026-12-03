@@ -119,5 +119,6 @@ window.SITE_DATA = {
     { name: "Sam Hanlon", role: "Dozer operator and track assist", note: "", photo: "images/crew/sam-hanlon.webp" },
     { name: "Jeff Musial", role: "Social media and track assist", note: "", photo: "images/crew/jeff-musial.webp" },
     { name: "Jim Butler", role: "Treasurer", note: "", photo: "images/crew/jim-butler.webp" },
+    { name: "Andy LaRou", role: "Club President", note: "", photo: "images/crew/andy-larou.webp" },
   ],
 };
