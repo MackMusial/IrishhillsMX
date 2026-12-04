@@ -114,11 +114,13 @@ window.SITE_DATA = {
      ------------------------------------------------------------------- */
   crew: [
     { name: "Andy LaRou", role: "Club President", note: "", photo: "images/crew/andy-larou.webp" },
+    { name: "Eric Brines", role: "Vice President", note: "", photo: "" },
+    { name: "Jim Butler", role: "Treasurer", note: "", photo: "images/crew/jim-butler.webp" },
     { name: "Jason Roe", role: "all around track boss who works the dirt non stop to keep it “ready for rippin!”", note: "", photo: "images/crew/jason-roe.webp" },
     { name: "Andrew Warner", role: "All-around track boss", note: "Helps keep the track dirt delicious.", photo: "images/crew/andrew-warner.webp" },
     { name: "Al Remick", role: "", note: "He does it all for the club.  Nuff said.", photo: "images/crew/al-remick.webp" },
     { name: "Sam Hanlon", role: "Dozer operator and track assist", note: "", photo: "images/crew/sam-hanlon.webp" },
     { name: "Jeff Musial", role: "Social media and track assist", note: "", photo: "images/crew/jeff-musial.webp" },
-    { name: "Jim Butler", role: "Treasurer", note: "", photo: "images/crew/jim-butler.webp" },
+    { name: "Tim Wrublewski", role: "Mechanic and track assist", note: "", photo: "" },
   ],
 };
