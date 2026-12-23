@@ -88,7 +88,7 @@ main { overflow-x: clip; }
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 
-/* ---------- placeholders (visible on purpose so owners spot them) ---------- */
+/* ---------- placeholders (only shown for anything marked placeholder: true in js/site-data.js) ---------- */
 .ph {
   text-decoration: underline dashed;
   text-decoration-thickness: 1px;
@@ -164,23 +164,6 @@ main { overflow-x: clip; }
 .section-green .btn-outline:hover { color: var(--on-fill); }
 
 /* ---------- masthead ---------- */
-.dev-banner {
-  margin: 0;
-  padding: 0.55rem var(--gutter);
-  background: var(--ink);
-  color: var(--paper);
-  font: 500 0.95rem/1.35 var(--text);
-  text-align: center;
-}
-.dev-banner-tag {
-  display: inline-block;
-  margin-right: 0.5rem;
-  color: var(--orange-lit);
-  font: 700 0.95rem/1 var(--label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .masthead {
   position: sticky; top: 0; z-index: 50;
   background: var(--paper);
@@ -897,14 +880,19 @@ a.ride-cal:hover { color: var(--orange-text); }
 @media (hover: none) { /* a tap shouldn't leave the button stuck in its hover colours */
   .donate-btn:hover:not(:active) { background-size: 0% 100%; color: var(--ink); border-color: var(--orange); }
 }
-.donate-ground { position: relative; margin-top: -1px; background: var(--ink); color: var(--paper); padding-block: 1.1rem 1.5rem; }
+.donate-ground { position: relative; margin-top: -1px; height: clamp(3rem, 5vw, 4.5rem); background: var(--ink); }
 .donate-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media print { .donate-canvas { display: none; } }
 @media (min-width: 48em) {
   .donate-jump { margin: clamp(9.25rem, 11vw, 10.5rem) 0 0 auto; }
   .donate-ramp { width: calc(var(--jump) * 2.1); }
-  .donate-ground p { text-align: right; }
 }
+
+/* ---------- page not found (404.html) ---------- */
+.lost { display: grid; align-content: center; justify-items: start; gap: 1.5rem; min-height: calc(100svh - var(--masthead)); padding-block: 4rem; }
+.lost h1 { margin: 0; font-size: clamp(3.25rem, 2rem + 6vw, 6rem); }
+.lost p { font-size: 1.15rem; }
+.lost-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
 
 /* ---------- track info ---------- */
 .info { padding-block: clamp(6rem, 10vw, 8.5rem) clamp(5.5rem, 9vw, 7.5rem); }

@@ -12,7 +12,11 @@
   <meta property="og:url" content="https://irishhillsmx.com/">
   <meta property="og:title" content="IrishHillsMX · Private motocross track">
   <meta property="og:description" content="A private motocross track with a separate kids track in Manchester, Michigan.">
-  <meta property="og:image" content="https://irishhillsmx.com/images/hero-roost-1200.webp">
+  <meta property="og:image" content="https://irishhillsmx.com/images/share-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IrishHillsMX race poster: a motocross rider jumping in front of an orange sun.">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Facts for search engines and AI assistants. Keep in step with js/site-data.js (and llms.txt). -->
   <script type="application/ld+json">
@@ -47,7 +51,9 @@
     ]
   }
   </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
@@ -55,11 +61,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <p class="dev-banner" role="note">
-    <span class="dev-banner-tag">Heads up</span>
-    This site is still under development. Some info may be incomplete or change.
-  </p>
 
   <header class="masthead">
     <div class="masthead-inner">
@@ -126,12 +127,12 @@
           <source src="video/hero-reel.webm" type='video/webm; codecs="vp9"'>
           <source src="video/hero-reel.mp4" type="video/mp4">
         </video>
-        <figcaption class="visually-hidden">A 15-second IrishHillsMX reel: the name slams in, the track map draws itself, a rider jumps in front of the sun, and the logo stamps in with "See you at the gate."</figcaption>
         <button class="reel-toggle" type="button" data-reel-toggle hidden>
           <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
           <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
           <span data-reel-label>Play reel</span>
         </button>
+        <figcaption class="visually-hidden">A 15-second IrishHillsMX reel: the name slams in, the track map draws itself, a rider jumps in front of the sun, and the logo stamps in with "See you at the gate."</figcaption>
       </figure>
 
       <!-- Filled in from js/site-data.js: this season's five dates, next one circled -->
@@ -154,7 +155,6 @@
           <h2 class="section-title" id="about-title">A private track in Irish Hills MI.</h2>
           <p class="about-lead">IrishHillsMX is a private motocross track on Sharon Hollow Road in Manchester, Michigan. It isn't open to the public: ride as a member, or come out as a guest rider.</p>
           <p>Next to the main track there's a separate kids track, so the whole family has somewhere to ride, from first laps to years of racing. Track conditions, events and any changes are posted in the club's <a href="https://www.facebook.com/groups/1685273218427270/" data-group-link>Facebook group</a>.</p>
-          <p class="ph-block"><span class="ph">Add a short description of the main track and the kids track here: length, layout, jumps and <span class="ph-end">soil. <span class="ph-tag">Placeholder</span></span></span></p>
         </div>
 
         <!-- Phones and tablets: swipe sideways to look around the track (js/main.js, "look around"). -->
@@ -251,7 +251,7 @@
         </details>
 
         <noscript>
-          <p class="sample-banner">Ride dates need JavaScript to display. Ride dates are listed in <code>js/site-data.js</code>.</p>
+          <p class="sample-banner">The ride dates need JavaScript to show. You can also find them in the <a href="https://www.facebook.com/groups/1685273218427270/">Facebook group</a>.</p>
         </noscript>
       </div>
     </section>
@@ -365,23 +365,22 @@
     </section>
 
     <!-- ============================== DONATE ============================== -->
-    <!-- FOR LOOKS ONLY. An idea to show the owners: the button takes no money and links nowhere.
-         The button is the flat top of a jump, and js/donate.js brings the rider. To remove the idea,
-         delete this section and the js/donate.js line near the bottom of the file.
-         To make it real one day, turn the button into a link to wherever donations are taken, and
-         delete the "aren't set up yet" note. -->
-    <section class="donate edge-down" id="donate" aria-labelledby="donate-title" data-donate>
+    <!-- FOR LOOKS ONLY, AND HIDDEN FROM VISITORS. An idea to show the owners: the button takes no money
+         and links nowhere. To see it, add ?preview=donate to the site's address. To show it to
+         everyone, set showDonateButton to true in js/site-data.js.
+         The button is the flat top of a jump, and js/donate.js brings the rider (js/main.js loads it
+         only when this section shows). To remove the idea, delete this section and js/donate.js.
+         To make it real one day, turn the button into a link to wherever donations are taken. -->
+    <section class="donate edge-down" id="donate" aria-labelledby="donate-title" data-donate hidden>
       <div class="wrap">
         <h2 class="section-title" id="donate-title">Kick in a few bucks.</h2>
         <div class="donate-jump">
           <svg class="donate-ramp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50 100 100 0V100Z"/></svg>
-          <button class="btn btn-primary donate-btn" type="button" aria-describedby="donate-note">Donate</button>
+          <button class="btn btn-primary donate-btn" type="button">Donate</button>
           <svg class="donate-ramp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 100 100 100H0Z"/></svg>
         </div>
       </div>
-      <div class="donate-ground">
-        <p class="wrap" id="donate-note"><span class="ph">Donations aren't set up <span class="ph-end">yet. <span class="ph-tag">Placeholder</span></span></span></p>
-      </div>
+      <div class="donate-ground"></div>
       <canvas class="donate-canvas" aria-hidden="true"></canvas>
     </section>
 
@@ -421,7 +420,6 @@
     <div class="wrap footer-inner">
       <p class="wordmark wordmark--footer">IrishHills<span>MX</span></p>
       <p>&copy; <span data-year>2026</span> IrishHillsMX. Riding motorcycles is dangerous. Ride within your ability.</p>
-      <p class="small">Link preview photo: Alina Rubo on Unsplash.</p>
       <p class="dev-credit"><span class="dev-credit-tag">Dev</span> Site built by Mack Musial. View my work or contact me at <a href="https://mackmusial.com" target="_blank" rel="noopener">mackmusial.com</a></p>
     </div>
   </footer>
@@ -429,6 +427,5 @@
   <script src="js/site-data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/lap.js"></script>
-  <script src="js/donate.js"></script>
 </body>
 </html>

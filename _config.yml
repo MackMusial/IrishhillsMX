@@ -7,3 +7,8 @@ exclude:
   - PRODUCT.md
   - README.md
   - reel
+  # An old stock photo the site no longer uses
+  - images/hero-roost.webp
+  - images/hero-roost.webp.json
+  - images/hero-roost-1200.webp
+  - images/hero-roost-1200.webp.json

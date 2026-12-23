@@ -1,5 +1,6 @@
 /* IrishHillsMX — the Donate jump. FOR LOOKS ONLY: the button takes no money, sends nothing
-   and links nowhere. It's an idea to show the owners.
+   and links nowhere. It's an idea to show the owners, and visitors don't see it: showDonateButton
+   in js/site-data.js is false, and ?preview=donate on the address shows it privately.
 
    The Donate button is the flat top of a tabletop jump. A rider waits beside it. Point at the
    button and they rev; press it and loose change pops out while they hit the ramp and clear it.
@@ -7,12 +8,12 @@
 
    The button, the ramps and the words are in index.html (DONATE) and work without this file.
    With reduced motion the rider is simply parked there. To remove the idea, delete that
-   section, this file and its <script> line. */
+   section and this file. */
 (function () {
   'use strict';
 
   var section = document.querySelector('[data-donate]');
-  if (!section || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+  if (!section || section.hidden || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   var btn = section.querySelector('.donate-btn');
   var ramps = section.querySelectorAll('.donate-ramp');
   var ground = section.querySelector('.donate-ground');

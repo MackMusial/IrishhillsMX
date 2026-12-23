@@ -103,6 +103,14 @@ window.SITE_DATA = {
   },
 
   /* -------------------------------------------------------------------
+     DONATE BUTTON (an idea; it doesn't take donations yet)
+     false: visitors don't see it. To look at it yourself, open
+            irishhillsmx.com/?preview=donate
+     true:  everyone sees it.
+     ------------------------------------------------------------------- */
+  showDonateButton: false,
+
+  /* -------------------------------------------------------------------
      MEET THE CREW
      One entry per person, in the order you want them shown.
        name:  their name as it should appear
