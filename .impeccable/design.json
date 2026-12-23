@@ -266,7 +266,7 @@
       },
       {
         "name": "donate-jump",
-        "value": "press: 0.13s wind-up, run-up, 1.05s in the air (backflip 1.3s, double 1.6s) with time slowed at the top; drawn on canvas by js/donate.js",
+        "value": "press: 0.13s wind-up, run-up, 1.05s in the air (backflip 1.3s, double 1.6s) with time slowed at the top; drawn on canvas by js/donate.js, with engine and coin sound from the press only",
         "purpose": "The rider clears the Donate button. For looks only: an idea for the owners."
       }
     ],
