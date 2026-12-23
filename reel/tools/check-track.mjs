@@ -6,7 +6,7 @@
    back into the layout image's pixel space with the inverse of the scene's
    camera, and lays it over assets/track-layout-source.png at 50% opacity.
    Below the full overlay: 3x crops of the two tightest hairpins. Also tests
-   every point of the lap against the image: each should land on the tan band. */
+   every point of the lap against the image: each should land on the red line. */
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { startServer } from './serve.mjs';
@@ -47,7 +47,7 @@ try {
     g.globalAlpha = 1;
 
     // 2. sheet: overlay on top, two 3x crops below (top-left hairpin, infield hairpin)
-    const crops = [[232, 218, 76, 76], [622, 295, 102, 102]].map(([x, y, w, h]) => ({ x, y, w, h }));
+    const crops = [[245, 207, 110, 110], [622, 300, 110, 110]].map(([x, y, w, h]) => ({ x, y, w, h }));
     const cw = Math.floor(IW / 2), ch = cw;
     const sheet = document.createElement('canvas');
     sheet.width = IW; sheet.height = IH + ch + 8;
@@ -61,7 +61,7 @@ try {
       s.strokeRect(c.x, c.y, c.w, c.h);
     });
 
-    // 3. every point of the lap should land on the image's tan band
+    // 3. every point of the lap should land on the image's red line
     const ic = document.createElement('canvas');
     ic.width = IW; ic.height = IH;
     const ig = ic.getContext('2d');
@@ -71,12 +71,12 @@ try {
     for (const [x, y] of TRACK.points) {
       const i = (Math.round(y) * IW + Math.round(x)) * 4;
       const [R, G, B] = [data[i], data[i + 1], data[i + 2]];
-      if (R > 150 && G > 110 && B < 130 && R > B + 60) onBand++;   // tan (#c99a5b family)
+      if (R > 120 && R > G + 60 && R > B + 60) onBand++;   // red (#e82b2b), and its soft edge
     }
     return { png: sheet.toDataURL('image/png').split(',')[1], points: TRACK.points.length, onBand, z: cam.z };
   }, t);
   writeFileSync(out, Buffer.from(res.png, 'base64'));
-  console.log(`${res.onBand}/${res.points} lap points land on the image's tan band · camera zoom ${res.z.toFixed(3)} · ${out}`);
+  console.log(`${res.onBand}/${res.points} lap points land on the image's red line · camera zoom ${res.z.toFixed(3)} · ${out}`);
 } finally {
   await browser.close();
   await server.close();

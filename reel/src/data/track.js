@@ -1,6 +1,7 @@
-/* The IrishHillsMX main track: Mack's lap, traced over satellite imagery.
+/* The IrishHillsMX main track: Mack's lap (woods section included), traced over satellite
+   imagery dated March 21, 2021.
 
-   Source: assets/irish-hills-mx-track-points.json, 435 points in race order,
+   Source: assets/irish-hills-mx-track-points.json, 700 points in race order,
    a closed path. It is the ONLY source of track geometry in the reel, used
    exactly as given: no smoothing, resampling, simplifying or re-tracing.
 

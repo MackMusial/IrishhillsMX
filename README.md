@@ -4,7 +4,12 @@ The website for IrishHillsMX: a single static page with no build step, no backen
 
 ## View it
 
-Open `index.html` in a browser.
+Run it from a small local web server, so everything loads the way it does on the live site:
+
+- **In VS Code:** install the Live Server extension, then right-click `index.html` and choose **Open with Live Server**. Use the `http://127.0.0.1:5500` address it gives you, including in VS Code's built-in browser.
+- **Anywhere else:** run `python3 -m http.server 8000` in the folder and open `http://localhost:8000`.
+
+Opening `index.html` straight from the folder works in Chrome, but not fully in VS Code's built-in browser. It can't play video from a file, so you'd see the still picture at the top and no Play button.
 
 ## Hosting it on your own hardware
 
@@ -18,7 +23,6 @@ The site is plain files, so any web server can serve it. Copy `index.html`, `rob
   }
   ```
 - **nginx**: point a `server` block's `root` at the folder, then add HTTPS with Let's Encrypt (`certbot --nginx`).
-- **Quick local test**: run `python3 -m http.server 8000` in the folder and open `http://localhost:8000`.
 
 Things to set up:
 - **Point your domain at your home or server IP.** Use a DNS A record. If your home IP changes, use a dynamic DNS service.
@@ -77,6 +81,7 @@ The big slot at the top of the page plays a 15-second IrishHillsMX reel. It has 
 - Phones get a smaller, lighter copy of the video.
 - A **Pause reel** button sits in the corner of the video. The video also pauses by itself when it's scrolled out of view.
 - Visitors who have asked their device for reduced motion, or have Data Saver turned on, see the still with a **Play reel** button instead.
+- If a browser can't load the video at all, the still stays and the button is hidden.
 
 The video files are in `video/`:
 
@@ -87,6 +92,23 @@ The video files are in `video/`:
 | `hero-reel-poster.jpg`, `hero-reel-poster-960.jpg` | The still shown before the video plays (the smaller one is for phones) |
 
 To change the reel itself, see [`reel/README.md`](reel/README.md). The reel is built in code; re-rendering it writes new files into `video/`, and the page picks them up with no other edits.
+
+## Ride one lap, and the other moving parts
+
+The orange **Ride one lap** section shows the main track's real layout. Scrolling rides a wheel round it, and a small map in the corner shows where you are.
+
+- The layout is the same traced lap the reel uses ([`reel/assets/irish-hills-mx-track-points.json`](reel/assets/irish-hills-mx-track-points.json)). It follows the full lap, woods section included, from the club's layout image (satellite imagery from March 2021). If the track changes, that shape needs tracing again; it's the long `d="..."` line in `index.html`, and the reel needs rendering again to match.
+- The words are in `index.html` under `RIDE ONE LAP`. The lap's length isn't mentioned because it hasn't been confirmed.
+- To remove the section, delete it from `index.html` along with the `js/lap.js` line near the bottom of the file.
+
+Everything else that moves is in the "MOTION" part of `css/styles.css` and in `js/main.js`. None of it needs editing to update dates, fees or the crew. Visitors who have asked their device for reduced motion get the finished page with nothing moving, and the lap as a plain map.
+
+## The Donate button (an idea, for looks only)
+
+The **Kick in a few bucks** section, just above Contact, is there to show the owners an idea. **The Donate button takes no money and links nowhere.** Pressing it only sends a rider over the button, with a backflip on the second press and a double on the third. A note under it says donations aren't set up yet.
+
+- **To remove it,** delete the `DONATE` section from `index.html` along with the `js/donate.js` line near the bottom of the file.
+- **To make it real,** the owners first need to choose where donations are taken and what the page should say about them. Then the button becomes a link to that place, and the "aren't set up yet" note goes.
 
 ## Photos
 

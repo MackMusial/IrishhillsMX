@@ -98,9 +98,9 @@ components:
 
 **Creative North Star: "The Two-Ink Race Poster"**
 
-The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed in the black press ink alone, the way a race program prints its rider photos, so stock photos and the owners' phone snapshots all look like part of the same print run. Photos never take an orange or green cast: the spot inks belong to the type, rules and fields. The one moving part is the hero reel, and it is printed in the same two inks: the poster set in motion.
+The whole site is one screenprinted race poster for the season. It is printed on uncoated poster paper, with black ink and only two spot inks: mud orange and forest green. The ride dates are the headline, set huge and stacked, and the next ride is circled the way someone would ring a date on a poster pinned up in the shop. Photos aren't shown in full colour. Each one is printed in the black press ink alone, the way a race program prints its rider photos, so stock photos and the owners' phone snapshots all look like part of the same print run. Photos never take an orange or green cast: the spot inks belong to the type, rules and fields. The hero reel is printed in the same two inks: the poster set in motion. Below it, one full field of orange carries the club's real track layout, and scrolling rides it.
 
-The pages are dense, the way a flyer is. Heavy 2px rules divide the content instead of boxes and cards. Sections alternate between bare paper and full-bleed ink areas (green for About and Contact, black for Fees), like separate passes on the press. Practical facts sit at poster scale. A visitor should be able to read the next ride date, the guest fee and the address from across a parking lot.
+The pages are dense, the way a flyer is. Heavy 2px rules divide the content instead of boxes and cards. Sections alternate between bare paper and full-bleed ink areas (green for About, Crew and Contact, black for Fees and Merch, and orange once, for the lap), like separate passes on the press. Where two inks meet, the edge breaks up into halftone dots. Practical facts sit at poster scale. A visitor should be able to read the next ride date, the guest fee and the address from across a parking lot.
 
 The site rejects the common motocross-site template: a dark full-bleed photo, a neon orange button, and a grid of icon cards. It also never uses gradients, glass effects or soft drop shadows.
 
@@ -116,8 +116,8 @@ The site rejects the common motocross-site template: a dark full-bleed photo, a 
 The palette is two spot inks and black on uncoated paper. Every colour should look like it was printed rather than lit.
 
 ### Primary
-- **Mud Orange** (`mud-orange`): the main spot ink. It is used for primary buttons, the highlighted next-ride row, the circle around the next date, and text highlights. Black text on it has 4.9:1 contrast.
-- **Mud Orange, Text Weight** (`mud-orange-text`): a darker orange for orange text and focus rings on paper (4.8:1), including the "MX" in the wordmark and the rule numbers.
+- **Mud Orange** (`mud-orange`): the main spot ink. It is used for primary buttons, the highlighted next-ride row, the circle around the next date, and text highlights. It fills one whole section, Ride one lap, and no other. Black text on it has 4.9:1 contrast.
+- **Mud Orange, Text Weight** (`mud-orange-text`): a darker orange for orange text and focus rings on paper (4.8:1), including the "MX" in the wordmark and the rule numbers. It also prints the halftone dirt on the lap's orange field.
 - **Mud Orange, Lit** (`mud-orange-lit`): a lighter orange for orange text and focus rings on black or green, such as fee group labels and the next date in the date band.
 
 ### Secondary
@@ -165,6 +165,7 @@ The content column is `78rem` wide with a fluid side margin (`clamp(1.25rem, 4vw
 There are three breakpoints: **phone** (below 48em), **tablet** (48em and up) and **desktop** (64em and up).
 - **About:** the club's own track panorama, in full colour. On desktop (64em and up), it fills the whole section as its background with the text on top: a forest-green fade covers the left side and the bottom behind the text, and the right side shows the track brightly. The photo follows the mouse anywhere in the window: right shows more of the right side of the track, left shows the left, with a little up and down. It glides after the mouse and eases back to centre when the mouse leaves. Reduced motion gets the still photo. On phones and tablets (most visitors), the text sits on plain green and the panorama is a full-width frame below it, about two-thirds of the screen tall. It opens on the middle of the track, and you swipe sideways to look around (normal sideways scrolling, so it never fights the page scroll). A "Swipe to look around" hint fades after the first swipe, and a thin orange bar shows which part is in view.
 - **Hero:** on desktop, the copy sits on the left and the reel takes about 58% on the right, bleeding off the edge. On phone and tablet, the reel sits on top in a 3:2 slot and the copy below it. A black band showing the five dates runs along the bottom at every size. The reel is a 4:3 cut made for this slot. It covers the slot, and its type stays inside a centre-safe area, so the light crop at any width never cuts a word.
+- **Ride one lap:** a full field of orange between About and Ride dates. The section is taller than the screen and its stage stays pinned while you scroll through it. When the screen is wider than it is tall, the words sit on the left, lined up with the content column, and the map fills the rest. When it's taller than it is wide, the words sit above the map. The stage is as tall as a phone's screen gets once its address bar has slid away, and the controls stay above that bar.
 - **Ride list:** on phones each ride stacks: number, date, any tag, then the calendar link. Tablets use three columns: number, the date with any note under it, and the calendar link. Desktop puts each ride on one line with four columns: number, date, tag, calendar link. The next-ride row bleeds past the column edges into the margin.
 - **Fees:** one column on phones and two on tablet and up (Members, Guest riders), separated by a faint vertical rule.
 - **Track info:** on desktop, a sticky heading and portrait photo sit on the left with stacked info blocks on the right. The photo is the club's own foggy-morning shot of fresh dirt, in full colour: 4:3 on phones, cropped to 4:5 on desktop.
@@ -178,7 +179,7 @@ There are no shadows anywhere. The page is a flat print, and depth comes from ov
 
 ## Shapes
 
-Every corner has the same barely-there `2px` radius, which reads as a crisp printed corner, not a rounded one. Borders are 2px solid in the current text colour. Rules span the full content width. Placeholders are the one exception: they use dashed borders and underlines, so a dashed line always means "not final yet".
+Full-bleed areas meet in a halftone edge (see Components), never a wave, a slant or a gradient. Every corner has the same barely-there `2px` radius, which reads as a crisp printed corner, not a rounded one. Borders are 2px solid in the current text colour. Rules span the full content width. Placeholders are the one exception: they use dashed borders and underlines, so a dashed line always means "not final yet".
 
 ## Components
 
@@ -210,30 +211,59 @@ A 15-second, silent, looping reel in the hero slot, built in code in `reel/` and
 ### Reel toggle
 The reel's Pause/Play control, an ink button in the slot's bottom-right corner: squared (`2px`), at least `2.75rem` tall, uppercase condensed label at 1rem with 0.07em letter-spacing, and a line icon (two bars, or a triangle). It reads **Pause reel** while playing and **Play reel** while paused. On hover a paper fill wipes across it like the other buttons. Its focus ring is lit orange, since it sits on the video.
 
+### Halftone edge
+The join between two inks: ten staggered rows of dots, solid at the ink and shrinking to nothing, on a 12px screen (16px on desktop). `edge-up` lets a section's ink climb into the one above; `edge-down` lets the ink above run down into the section. `--edge` names the ink. The dots are always solid colour. Sections with an edge need at least `5.5rem` of padding on that side so the dots never touch the text.
+
+### Ride one lap
+The page's signature moment (`js/lap.js`). The track is a black band drawn from the club's traced layout, never smoothed or redrawn. The rider is the reel's knobby wheel. It lays a paper-coloured tyre print, throws black dirt when you ride forward, and rolls backwards when you scroll up. The ground is a halftone screen in text-weight orange that swells as the camera moves in, the way a poster's dots do up close. A small black map in the corner shows the ridden part in lit orange. A **Skip to ride dates** link is there until the lap is done. Primary buttons on the orange field are black with paper text.
+
+### Starting gate
+One long, low gate with "See you at the gate." lined up behind it, like riders at the start. It keeps the real thing's proportions, taken from the FIM's circuit standards and photos of gates in use: at least 40 gates in one unbroken row, each a steel hoop twice as wide as it is tall (1 m by 50 cm), hinged to a base on the ground. The row always runs off both sides of the screen, because a gate's length is what makes it look like one. Never draw it as tall bars or a short fence. It holds for a beat when you arrive, then every gate drops together, backwards, with a small rattle. It stays lying flat as the line under the heading, which is also how it looks with reduced motion and on paper.
+
+### Donate jump
+An idea for the owners, for looks only (`js/donate.js`). The **Donate** button is the flat top of a tabletop jump: an orange block at poster scale (`3.25rem` to `6rem` tall, display type) with a curved ink ramp on each side, standing on a strip of ink ground. The reel's bike and rider wait beside it. Hovering fills the button with ink, so the jump becomes one solid shape, and the rider revs. Pressing it pops loose change out of the top, and the rider hits the ramp and clears the button: straight the first time, then a backflip, then a double. Nothing moves until you arrive, and it all stops once the rider is parked again. The focus ring sits inside the button so the ramps never hide it. With reduced motion the rider is simply parked there.
+
+### Merch stamp
+"Coming soon" in lit orange display type inside a thick box of the same colour, turned 3 degrees, like a rubber stamp. Use it only for a real status, and only once on the page.
+
 ### Placeholder tag
 Placeholder text gets a dashed underline, and a small dashed box reading "Placeholder" follows it. The tag always stays on the same line as the word before it. It is meant to be seen.
 
 ### Navigation
-A sticky paper masthead with a 2px black bottom rule. It has the wordmark on the left and uppercase condensed links on the right; hovering a link draws an underline across it. Below 48em the links collapse into a black Menu button that opens a full-width list, and Escape closes it.
+A sticky paper masthead with a 2px black bottom rule. It has the wordmark on the left and uppercase condensed links on the right; hovering a link draws an underline across it. An orange mark sits on the masthead's black rule under the section you're reading, and slides along the rule as you move through the page. Below 48em the links collapse into a black Menu button that opens a full-width list, and Escape closes it.
 
 ### Motion
-There is one main animated moment, on page load:
-- The reel's poster wipes in from the left with a clip-path over 0.95s.
-- The hero copy rises into place in short staggered steps.
-- The circle draws around the next date.
-- Once the page has loaded, the reel plays. Inside it, the print moves happen at reel scale: ink pulls, stamps, the orange plate sliding into near-registration, and the circle drawn around MX. It can always be paused, and it pauses itself while scrolled out of view.
+Every effect is one of two ideas: **the poster being printed** (ink pulls, stamps, two plates coming into register) or **riding the track** (the lap, the starting gate, the Donate jump).
 
-A few smaller effects repeat the print idea:
-- **Lower photos print as they come into view.** Any lower photo that uses the black-ink print (`print print--scroll`) gets the same left-to-right ink pull (0.9s) across its ink, photo and paper layers. The animation leaves no clip behind once it finishes. Layers don't shift into register: moving a layer while it's clipped opens a seam at the wipe's edge. The club's full-colour track photos don't use it.
-- **The next-ride row gets inked.** Its orange is pulled across the row (0.75s), then the "Next ride" tag stamps on (0.3s, at 0.7s).
-- **Jumps from the date band print the whole list at once**, so its entrance doesn't compete with the landing.
-- **Rows slide in as a list.** The other ride rows slide in from the left with a 60ms stagger, capped at 0.24s.
-- **Jumps show where you landed.** Tapping a date in the hero band scrolls to that row. Once the scroll lands, the row takes an orange tint that holds briefly, then fades over 1.4s.
+**The signature moment** is Ride one lap. It follows the scroll, so the visitor sets the speed. The page still scrolls normally, and nothing takes over the wheel.
+
+**On load, the poster is printed in order.** The name is pulled across in black, then MX in orange, while the reel's poster is pulled across beside them. The next ride date is stamped at 0.5s, because it's the fact people came for, and the circle is drawn around it at 0.95s. Once the page has loaded, the reel plays. It can always be paused, and it pauses itself while scrolled out of view.
+
+**As you scroll, each kind of thing has one print move:**
+- **Headings print in two plates.** The second ink goes down first, a little out of register. The main ink is pulled over it, then the second plate slides true and disappears behind.
+- **About starts as the bare photo** on desktop, and its green is pulled across it.
+- **The next-ride row gets inked.** Its orange is pulled across the row (0.75s), then the "Next ride" tag stamps on. The other ride rows slide in from the left with a 60ms stagger, capped at 0.24s.
+- **Fees and "Coming soon" are stamped.** They start larger and slightly turned, and land.
+- **Crew photos print**, with the same left-to-right pull (0.9s) across their ink, photo and paper layers. The animation leaves no clip behind. The club's full-colour track photos don't use it.
+- **Rules between facts are drawn**, left to right. The words don't move.
+- **Halftone edges flood out** as they scroll into view.
+- **The panorama glides to the middle** the first time a phone visitor reaches it, which shows there's more to swipe to.
+
+**Moving around the page:**
+- **Far links are pulled across.** The old page is wiped away, a band of orange ink follows, and the new section comes out from under it (0.73s in all). Going back up the page, it runs right to left. The masthead stays put. A second click finishes the wipe at once and still counts. Links less than 1.2 screens away scroll smoothly instead.
+- **Date links show where you landed.** The ride's row takes an orange tint that holds briefly, then fades over 1.4s.
+- **The phone menu is pulled down** like a sheet, and its links follow.
 - **Buttons fill like a squeegee pull.** On hover, the fill wipes left to right (0.32s in, 0.16s out).
 
-Plain text sections don't animate; they simply appear. All motion uses the easing `cubic-bezier(0.16, 1, 0.3, 1)`. With reduced motion turned on, nothing moves: the page appears as the finished print, the reel shows its poster with a **Play reel** button, and a row you jump to keeps a static orange tint. Data Saver gets the same poster and button, so the video is never downloaded unasked.
+Motion uses the easing `cubic-bezier(0.16, 1, 0.3, 1)`, with two exceptions. The page wipe eases in and out so the ink band crosses at a steady pace. The gate speeds up as it falls, because gravity does.
 
-**The Echo Rule.** New motion repeats the print idea (an ink pull, a stamp or a registration shift) or it isn't added. A generic fade-up never gets added just to make a section appear.
+With reduced motion turned on, nothing moves. The page appears as the finished print, the lap is a plain map beside its heading, links scroll straight to their section, the reel shows its poster with a **Play reel** button, and a row you jump to keeps a static orange tint. Data Saver gets the same poster and button, so the video is never downloaded unasked. Without JavaScript the lap is a plain map too. On paper the page always prints as the finished poster: the motion styles are for screens only, so nothing is left waiting to be scrolled to.
+
+**The Echo Rule.** New motion repeats one of the two ideas, printing or riding, or it isn't added. A generic fade-up never gets added just to make a section appear.
+
+**The One Lap Rule.** Only one section pins to the screen. A second one would make the page feel stuck.
+
+**The Dates Come First Rule.** No animation may keep the next ride date or the fees off the screen for more than about half a second. A fee is stamped as soon as it's fully in view, wherever you stop scrolling.
 
 ## Do's and Don'ts
 
@@ -246,7 +276,7 @@ Plain text sections don't animate; they simply appear. All motion uses the easin
 - **Do** write the name as **IrishHillsMX**.
 
 ### Don't:
-- **Don't** use drop shadows, gradients, glass effects or blur.
+- **Don't** use drop shadows, gradients, glass effects or blur. When ink has to fade, use halftone dots.
 - **Don't** wrap content in cards or use a grid of equal-size cards.
 - **Don't** round corners beyond `2px`.
 - **Don't** add a third accent colour or a grey for secondary text. Tint it from the background instead.
