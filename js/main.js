@@ -43,6 +43,20 @@
     }
   }
 
+  /* ---------- the Donate idea ----------
+     Hidden from visitors until js/site-data.js says otherwise. The private address,
+     ?preview=donate, shows it and opens the page there. js/donate.js brings the rider. */
+  (function donateIdea() {
+    var section = $('[data-donate]');
+    var preview = /[?&]preview=donate(&|$)/.test(location.search);
+    if (!section || !(data.showDonateButton || preview)) return;
+    section.hidden = false;
+    var ride = el('script'); // only fetched when the section shows
+    ride.src = 'js/donate.js';
+    document.body.appendChild(ride);
+    if (preview && !location.hash) window.addEventListener('load', function () { section.scrollIntoView({ behavior: 'instant', block: 'center' }); });
+  })();
+
   // "2027-05-15" -> local Date at midnight (avoids the UTC off-by-one).
   function parseDate(iso) {
     var p = String(iso).split('-');
@@ -115,7 +129,6 @@
     meta.textContent = placeholderDates
       ? seasonYear + ' season · tentative'
       : 'Ride ' + idx + ' of ' + season.length + ' · ' + seasonYear + ' season';
-    if (placeholderDates) { meta.appendChild(document.createTextNode(' ')); meta.appendChild(phTag()); }
     box.appendChild(meta);
 
     var heroFees = [];
@@ -144,11 +157,11 @@
       var li = el('li', 'run-date' + (r === next ? ' is-next' : '') + (r.past ? ' is-past' : ''));
       var a = el('a');
       a.href = '#ride-' + ymd(r.date);
-      var label = fmt(r.date, { weekday: 'long', month: 'long', day: 'numeric' }) +
-        (r === next ? ' (next ride)' : r.past ? ' (past)' : '');
-      a.setAttribute('aria-label', label);
       a.appendChild(el('span', 'run-month', fmt(r.date, { month: 'short' })));
+      a.appendChild(document.createTextNode(' '));
       a.appendChild(el('span', 'run-day', String(r.date.getDate())));
+      // Read out after the date you can see, so saying "click Apr 25" works too.
+      a.appendChild(el('span', 'visually-hidden', ', ' + fmt(r.date, { weekday: 'long' }) + (r === next ? ' (next ride)' : r.past ? ' (past)' : '')));
       if (r === next) {
         var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('class', 'run-circle');
@@ -461,8 +474,12 @@
     $all('.crew-member').forEach(function (m, i) { m.style.setProperty('--i', i % 2); });
     $all('.merch-stamp').forEach(function (s) { s.setAttribute('data-reveal', '12'); });
 
-    $all('[data-reveal]').forEach(function (n) {
-      if (n.getBoundingClientRect().top < window.innerHeight) { n.classList.add('is-in'); return; }
+    // Measure everything first, then change it: doing both in turn makes the browser lay the
+    // whole page out again for every item.
+    var waiting = $all('[data-reveal]'), fold = window.innerHeight;
+    var tops = waiting.map(function (n) { return n.getBoundingClientRect().top; });
+    waiting.forEach(function (n, i) {
+      if (tops[i] < fold) { n.classList.add('is-in'); return; }
       n.classList.add('will-reveal');
       watcher(n.getAttribute('data-reveal') || '8').observe(n);
     });

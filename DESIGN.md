@@ -109,7 +109,7 @@ The site rejects the common motocross-site template: a dark full-bleed photo, a 
 - Display type that is condensed, heavy and stacked; body text that is plain and readable.
 - Rules and full-bleed colour blocks give the page structure. There are no cards.
 - Photos are printed in black ink on the paper, like a race program. No colour cast. The exception is the club's own track photos (the About panorama and the Track info photo), which show in full colour at the owner's request.
-- Unknown facts are labelled visibly with dashed Placeholder tags rather than hidden.
+- Unknown facts are left off the page. No placeholder text shows (Mack's call, 2026-12-23).
 
 ## Colors
 
@@ -227,7 +227,7 @@ An idea for the owners, for looks only (`js/donate.js`). The **Donate** button i
 "Coming soon" in lit orange display type inside a thick box of the same colour, turned 3 degrees, like a rubber stamp. Use it only for a real status, and only once on the page.
 
 ### Placeholder tag
-Placeholder text gets a dashed underline, and a small dashed box reading "Placeholder" follows it. The tag always stays on the same line as the word before it. It is meant to be seen.
+Placeholder text gets a dashed underline, and a small dashed box reading "Placeholder" follows it. The tag always stays on the same line as the word before it. It is meant to be seen, and it shows only for something marked `placeholder: true` in `js/site-data.js`. Nothing uses it now, and finished pages shouldn't.
 
 ### Navigation
 A sticky paper masthead with a 2px black bottom rule. It has the wordmark on the left and uppercase condensed links on the right; hovering a link draws an underline across it. An orange mark sits on the masthead's black rule under the section you're reading, and slides along the rule as you move through the page. Below 48em the links collapse into a black Menu button that opens a full-width list, and Escape closes it.
@@ -272,7 +272,7 @@ With reduced motion turned on, nothing moves. The page appears as the finished p
 - **Do** print new photos in black ink on the paper (the `print` class does this). Don't give photos an orange or green cast. Full colour (the `photo` class, or the About panorama) is only for the club's own track photos, at the owner's request.
 - **Do** use 2px rules and full-bleed ink areas to divide content.
 - **Do** keep ride dates and fee amounts on one line at poster scale, and change the layout when they don't fit.
-- **Do** mark every unconfirmed fact with the dashed Placeholder treatment.
+- **Do** leave unconfirmed facts out, or say plainly that they're tentative, as the ride dates do. Don't show placeholder text.
 - **Do** write the name as **IrishHillsMX**.
 
 ### Don't:

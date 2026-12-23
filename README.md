@@ -11,9 +11,15 @@ Run it from a small local web server, so everything loads the way it does on the
 
 Opening `index.html` straight from the folder works in Chrome, but not fully in VS Code's built-in browser. It can't play video from a file, so you'd see the still picture at the top and no Play button.
 
-## Hosting it on your own hardware
+## Where it's live
 
-The site is plain files, so any web server can serve it. Copy `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and the `css/`, `js/`, `fonts/`, `images/` and `video/` folders into the server's web root. Leave out `reel/`: it's the source project for the video, not part of the site.
+**The site is live at [irishhillsmx.com](https://irishhillsmx.com/), and GitHub Pages publishes whatever is on the `main` branch.** Merging a pull request into `main` puts it live within a few minutes. Visitors who were just on the site may see the old version for up to 10 minutes more.
+
+[`_config.yml`](_config.yml) keeps the working notes and `reel/` off the public site. `CNAME` holds the domain name. `404.html` is what people see at an address that doesn't exist.
+
+## Hosting it on your own hardware instead
+
+The site is plain files, so any web server can serve it. Copy `index.html`, `404.html`, `favicon.ico`, `robots.txt`, `sitemap.xml`, `llms.txt` and the `css/`, `js/`, `fonts/`, `images/` and `video/` folders into the server's web root. Leave out `reel/`: it's the source project for the video, not part of the site.
 
 - **Caddy** (simplest; sets up HTTPS on its own). In the `Caddyfile`:
   ```
@@ -62,7 +68,7 @@ The site works out the rest on its own:
 - Phone and email rows stay hidden until you fill them in.
 - Crew members without a photo get a box with their initials. To add a photo, put a square image in `images/crew/` (create the folder) and set `photo:` to its path, e.g. `"images/crew/jake.webp"`. It is printed in black and white like the other photos.
 
-**Placeholders:** any item with `placeholder: true` shows a small dashed **Placeholder** tag on the site. When you enter the real info, change it to `placeholder: false`. The ride dates are currently samples, so set `ridesArePlaceholder: false` once the real dates are in.
+**Placeholders:** any item with `placeholder: true` shows a small dashed **Placeholder** tag on the site. When you enter the real info, change it to `placeholder: false`. Nothing is marked that way now, so no tags show. The ride dates aren't confirmed yet, so the site calls them tentative; set `ridesArePlaceholder: false` once the real dates are in.
 
 ## Text that lives in the page
 
@@ -103,21 +109,23 @@ The orange **Ride one lap** section shows the main track's real layout. Scrollin
 
 Everything else that moves is in the "MOTION" part of `css/styles.css` and in `js/main.js`. None of it needs editing to update dates, fees or the crew. Visitors who have asked their device for reduced motion get the finished page with nothing moving, and the lap as a plain map.
 
-## The Donate button (an idea, for looks only)
+## The Donate button (an idea, hidden from visitors)
 
-The **Kick in a few bucks** section, just above Contact, is there to show the owners an idea. **The Donate button takes no money and links nowhere.** Pressing it only sends a rider over the button, with a backflip on the second press and a double on the third. A note under it says donations aren't set up yet.
+The **Kick in a few bucks** section, just above Contact, is there to show the owners an idea. **It takes no money and links nowhere, and visitors don't see it.** Pressing the button only sends a rider over it, with a backflip on the second press and a double on the third.
 
-- **To remove it,** delete the `DONATE` section from `index.html` along with the `js/donate.js` line near the bottom of the file.
-- **To make it real,** the owners first need to choose where donations are taken and what the page should say about them. Then the button becomes a link to that place, and the "aren't set up yet" note goes.
+- **To see it,** open [irishhillsmx.com/?preview=donate](https://irishhillsmx.com/?preview=donate). The address isn't secret, just not linked from anywhere.
+- **To show it to everyone,** set `showDonateButton: true` in `js/site-data.js`. Make it real first: the owners need to choose where donations are taken and what the page should say about them, and the button in `index.html` needs to become a link to that place.
+- **To remove it,** delete the `DONATE` section from `index.html` and the file `js/donate.js`.
 
 ## Photos
 
-The About and Track info photos are the club's own, shown in full colour. The link-preview image is still a free stock photo from Unsplash. To swap a photo, keep the same file name in `images/`:
+The About and Track info photos are the club's own, shown in full colour. There are no stock photos on the site. To swap a photo, keep the same file name in `images/`:
 
 | File | Used for | Best shape |
 |---|---|---|
-| `hero-roost-1200.webp` | The preview image when the site's link is shared. It used to be the big top photo; the reel replaced it there. `hero-roost.webp` is the larger copy. | Wide, action shot |
+| `share-card.jpg` | The picture people see when the site's link is shared, on Facebook for example. Made from the site's own poster art. | Exactly 1200 × 630, JPG |
+| `apple-touch-icon.png` | The icon when someone saves the site to their phone's home screen. `favicon.ico` and `favicon.svg` are the browser tab icons. | Square, 180 × 180 |
 | `track-overview.webp` | About section, in full colour. The club's own panorama from the hill. On a computer it's the section background and pans with the mouse; on phones it's a frame you swipe sideways to look around. | Wide panorama (16:9 or wider), about 2400px wide |
 | `track-fog.webp` | Track info section, in full colour. The club's own photo of fresh dirt on a foggy morning. Shown 4:3 on phones and cropped tall (4:5) on computers. | Landscape 4:3 |
 
-The crew photos print in black ink on the paper colour automatically, like a race program. The club's own track photos show in full colour. After swapping a photo, update its `alt` description in `index.html`, and the photo credit line in the footer if it was stock. If a phone photo comes out sideways or upside down, apply its orientation tag when exporting (the photo is stored rotated with a tag that says how to turn it).
+The crew photos print in black ink on the paper colour automatically, like a race program. The club's own track photos show in full colour. After swapping a photo, update its `alt` description in `index.html`. If a phone photo comes out sideways or upside down, apply its orientation tag when exporting (the photo is stored rotated with a tag that says how to turn it).

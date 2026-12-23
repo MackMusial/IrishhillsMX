@@ -27,14 +27,14 @@ A private club track, not a public facility. Ride days are events, so the calend
 ## Operating Context
 
 - Located at 14758 Sharon Hollow Rd, Manchester, MI 48158, in the Irish Hills region of southeast Michigan. (Road type "Rd" and ZIP inferred from the street's other addresses; confirm with owners.)
-- Owner hosts the site on their own hardware.
+- The site is live at irishhillsmx.com, published by GitHub Pages from the `main` branch (checked 2026-12-23), so merging a pull request is a production release.
 - Visitors often check on phones, sometimes outdoors or on the way to the track.
 
 ## Capabilities and Constraints
 
 - Fast, responsive, accessible, keyboard-friendly; respects reduced motion.
 - Ride dates, fees and contact links live in one data file (`js/site-data.js`).
-- Unknown details are labeled placeholders, not invented: ride dates, track description.
+- Unknown details are never invented. Leave them off the page rather than showing placeholder text (Mack's call, 2026-12-23): the track description is left out, and unconfirmed ride dates are called tentative.
 
 ## Brand Commitments
 
@@ -57,7 +57,8 @@ A private club track, not a public facility. Ride days are events, so the calend
 - Still unconfirmed: ride dates, track description, phone, email. No logo, no testimonials. Real track photos (2026-12-03): a sunny panorama from the hill (About: desktop background with mouse pan, phone swipe-to-look-around frame) and fresh dirt on a foggy morning (Track info). Both replace stock photos and show in full colour. An earlier evening panorama from the same hill was replaced by the sunny one at the owner's request. Most visitors are on phones, so phone layouts come first. Do not fabricate any of these.
 - Main track layout (2026-12-23): the "Ride one lap" map follows the layout image Mack supplied on 2026-12-23: the red "full lap, including woods section", traced over Google Earth imagery dated March 21, 2021 (700 points in race order). It replaced an earlier trace, in the reel too. The yellow side loops on that image aren't part of the track map. The start point and riding direction are carried over from the earlier trace. The lap length, jump names and corner names are not confirmed, so none are shown.
 - Motion (2026-12-23): Mack asked for the site to be as animated as the Doctor Lawn site, with animations and transitions throughout.
-- Donate button (2026-12-23): Mack's idea, to show the owners. It's for looks only: Mack asked for it not to link anywhere or work yet. The owners haven't approved it, and nothing is confirmed about how donations would be taken or what they'd pay for, so the page makes no claim about either. The heading "Kick in a few bucks." and the note "Donations aren't set up yet." are placeholder wording, not the owners'.
+- Donate button (2026-12-23): Mack's idea, to show the owners. It's for looks only: Mack asked for it not to link anywhere or work yet. The owners haven't approved it, and nothing is confirmed about how donations would be taken or what they'd pay for, so the page makes no claim about either. The heading "Kick in a few bucks." is suggested wording, not the owners'. Mack chose to keep it hidden from visitors on the live site (2026-12-23): it shows only at `/?preview=donate` until `showDonateButton` is set to true.
+- Ready for production (2026-12-23): Mack asked for placeholder text to go and the site to be made ready for prod. The "still under development" banner and the stock share photo were removed. The 2027 ride dates are still unconfirmed, so they stay marked tentative.
 - Photos: owners will supply later. Until then, verified free stock motocross imagery may be used, labeled as stock, with marked slots for real track photos.
 
 ## Product Principles
