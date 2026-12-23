@@ -129,7 +129,7 @@ window.SITE_DATA = {
     { name: "Al Remick", role: "", note: "He does it all for the club.  Nuff said.", photo: "images/crew/al-remick.webp" },
     { name: "Sam Hanlon", role: "Dozer operator and track assist", note: "", photo: "images/crew/sam-hanlon.webp" },
     { name: "Jeff Musial", role: "Social media and track assist", note: "", photo: "images/crew/jeff-musial.webp" },
-    { name: "Tim Wrublewski", role: "Mechanic and track assist", note: "", photo: "" },
-    { name: "Steve Ingram", role: "Track assist", note: "", photo: "" },
+    { name: "Tim Wrublewski", role: "Mechanic and track assist", note: "", photo: "images/crew/tim-wrublewski.webp" },
+    { name: "Steve Ingram", role: "Track assist", note: "", photo: "images/crew/steve-ingram.webp" },
   ],
 };
