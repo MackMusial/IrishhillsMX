@@ -3,7 +3,7 @@
           pushes in to the infield hairpin
    ---------------------------------------------------------------------
    Geometry: Mack's traced lap (assets/irish-hills-mx-track-points.json via
-   src/data/track.js), 435 points in race order, used exactly as given and
+   src/data/track.js), 700 points in race order, used exactly as given and
    scaled uniformly. North stays up in every format: no rotation, no skew.
    The map is fitted to the safe area and centred, with margins.
 
@@ -44,10 +44,10 @@ export const MATCH_SPEED = 3300;
 const OUTLINE_W = 13;   // world units (= pixels of the owners' layout image)
 const CORE_W = 7;
 const DOT_R = 7;
-// In the points file's own units: where the push ends (the straight just out of
-// the infield hairpin, heading east) and the hairpin's box, kept in frame.
-const END_AT = [618.6, 368.9];
-const HAIRPIN = { x0: 494, y0: 240, x1: 557, y1: 347 };
+// In the points file's own units: where the push ends (the bottom of the dip
+// after the infield hairpin, where the line runs level, heading east) and the hairpin's box, kept in frame.
+const END_AT = [636, 356.2];
+const HAIRPIN = { x0: 505, y0: 262, x1: 572, y1: 357 };
 
 /** Marching squares: iso-lines of f over a grid, as one Path2D in world units. */
 function contourPath(x0, y0, x1, y1, cell, f, levels) {
@@ -205,7 +205,7 @@ export function createTrack(ctx, L) {
     const q = E.inkPull(prog(t, CUE.labels[1] - 0.1, CUE.labels[1] + 0.2));
     const s = p * (1 - q);
     if (s <= 0.01) return;
-    const x = L.safe.x + L.safe.w - 40 * u, y = L.safe.y + 46 * u;
+    const x = L.safe.x + 28 * u, y = L.safe.y + L.safe.h - 60 * u;   // bottom left: the lap fills the top right
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);

@@ -97,7 +97,7 @@ To change the reel itself, see [`reel/README.md`](reel/README.md). The reel is b
 
 The orange **Ride one lap** section shows the main track's real layout. Scrolling rides a wheel round it, and a small map in the corner shows where you are.
 
-- The layout is the same traced lap the reel uses ([`reel/assets/irish-hills-mx-track-points.json`](reel/assets/irish-hills-mx-track-points.json)). If the track changes, that shape needs tracing again; it's the long `d="..."` line in `index.html`.
+- The layout is the same traced lap the reel uses ([`reel/assets/irish-hills-mx-track-points.json`](reel/assets/irish-hills-mx-track-points.json)). It follows the full lap, woods section included, from the club's layout image (satellite imagery from March 2021). If the track changes, that shape needs tracing again; it's the long `d="..."` line in `index.html`, and the reel needs rendering again to match.
 - The words are in `index.html` under `RIDE ONE LAP`. The lap's length isn't mentioned because it hasn't been confirmed.
 - To remove the section, delete it from `index.html` along with the `js/lap.js` line near the bottom of the file.
 

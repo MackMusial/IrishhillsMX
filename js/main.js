@@ -469,25 +469,30 @@
   }
 
   /* ---------- the starting gate ----------
-     A row of gates stands across "See you at the gate." Once you're there, they hold for a
-     beat, drop, and the heading prints. The words can be read through the gates throughout. */
+     One long, low gate runs right across the screen with "See you at the gate." lined up behind
+     it, like a full 40-rider start. Once you're there it holds for a beat, drops all at once,
+     and the heading prints. The words can be read over it throughout, and it stays lying flat. */
   (function startingGate() {
-    var title = $('.contact-title');
-    if (!title || !canReveal || title.getBoundingClientRect().top < window.innerHeight) return;
-    title.classList.add('will-reveal');
-    var gate = el('span', 'gate');
-    gate.setAttribute('aria-hidden', 'true');
-    for (var n = Math.ceil(window.innerWidth * 1.6 / 52); n > 0; n--) {
-      var arm = el('i');
-      arm.style.setProperty('--late', Math.random().toFixed(2)); // no two gates fall quite together
-      gate.appendChild(arm);
+    var title = $('.contact-title'), gate = $('[data-gate]');
+    if (!title || !gate) return;
+    function build() { // at least 40 gates, and always enough to run off both sides of the screen
+      var hoop = parseFloat(getComputedStyle(gate).height) * 2.09 || 60;
+      var need = Math.max(40, 2 * Math.ceil(window.innerWidth / hoop / 2) + 2);
+      for (var n = gate.children.length; n < need; n++) {
+        var arm = el('i');
+        arm.style.setProperty('--late', Math.random().toFixed(2)); // a rattle, not a wave: they share one lever
+        gate.appendChild(arm);
+      }
     }
-    title.appendChild(gate);
+    build();
+    window.addEventListener('resize', build);
+    if (!canReveal || title.getBoundingClientRect().top < window.innerHeight) return;
+    title.classList.add('will-reveal');
+    gate.classList.add('is-up');
     var arrive = new IntersectionObserver(function (entries) {
       if (!entries[entries.length - 1].isIntersecting) return;
       arrive.disconnect();
-      setTimeout(function () { gate.classList.add('is-down'); title.classList.add('is-in'); }, 450);
-      setTimeout(function () { gate.remove(); }, 1600);
+      setTimeout(function () { gate.classList.add('is-dropping'); title.classList.add('is-in'); }, 600);
     }, { threshold: 0.6, rootMargin: '0px 0px -14% 0px' });
     arrive.observe(title);
   })();

@@ -64,7 +64,7 @@ Colors, fonts and motion all come from the site's design system ([DESIGN.md](../
 - **The site's motion ideas:** the ink pull, the stamp (scale 1.35, −4°), the orange plate sliding into registration, and the hand-drawn circle around the next ride date.
 - **The name is always IrishHillsMX.** The hook slams "Irish", "Hills", "MX" as three hits, then locks them into the exact name.
 
-Facts on screen come from what the owners have confirmed: the address, the separate kids track, members and guests, the Contact headline "See you at the gate." The track map is Mack's lap, traced over satellite imagery ([assets/irish-hills-mx-track-points.json](assets/irish-hills-mx-track-points.json), 435 points in race order). The reel uses it exactly as given, scaled uniformly with north up. [tools/check-track.mjs](tools/check-track.mjs) lays a rendered frame over the layout image to prove it lines up. The lap length isn't shown, because it hasn't been confirmed.
+Facts on screen come from what the owners have confirmed: the address, the separate kids track, members and guests, the Contact headline "See you at the gate." The track map is Mack's full lap, woods section included, traced over satellite imagery ([assets/irish-hills-mx-track-points.json](assets/irish-hills-mx-track-points.json), 700 points in race order). The reel uses it exactly as given, scaled uniformly with north up. [tools/check-track.mjs](tools/check-track.mjs) lays a rendered frame over the layout image to prove it lines up. The lap length isn't shown, because it hasn't been confirmed.
 
 ### One light
 
@@ -108,14 +108,14 @@ reel/
   tools/snap.mjs           contact sheets of chosen moments, for checking frames
   tools/check-track.mjs    overlay a rendered frame of the track on the layout image
   assets/irish-hills-mx-track-points.json   the lap: the only source of track geometry
-  assets/track-layout-source.png   the layout image (the same lap, rendered), for checking
+  assets/track-layout-source.png   the owner's red lap line on its own, for checking
 ```
 
 ## Changing things
 
 - **Words:** `COPY` in [src/config.js](src/config.js) (tagline, URL, grid words, card faces).
 - **Timing:** `CUE` in the same file. Picture and sound both follow it.
-- **A new track layout:** replace `assets/irish-hills-mx-track-points.json` (and the layout image, if you want to re-check it with `npm run check-track`). If the infield hairpin moves, update `END_AT` and `HAIRPIN` in `src/scenes/track.js`.
+- **A new track layout:** replace `assets/irish-hills-mx-track-points.json` (and the layout image, if you want to re-check it with `npm run check-track`). If the infield hairpin moves, update `END_AT` and `HAIRPIN` in `src/scenes/track.js`. The website keeps its own copy of the points, in the `lap-line` path in `../index.html`.
 - **After any change:** run `npm run render`, then `npm run encode`. The site picks up the new files in `../video/` with no other edits.
 
 ## Licenses and credits

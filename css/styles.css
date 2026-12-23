@@ -911,13 +911,31 @@ a.ride-cal:hover { color: var(--orange-text); }
 
 /* ---------- contact ---------- */
 .contact { padding-block: clamp(6rem, 11vw, 9rem) clamp(4.5rem, 10vw, 8rem); overflow: hidden; overflow: clip; }
-.contact-grid { display: grid; gap: 2.5rem; }
+.contact-grid { display: grid; gap: clamp(2.25rem, 4vw, 3.25rem); }
 .contact-title {
   font: 900 clamp(3.25rem, 2rem + 6vw, 6rem)/0.85 var(--display);
   text-transform: uppercase;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  max-width: 10ch;
+}
+/* The starting gate, to the real thing's proportions: one unbroken row of 40 or more gates that
+   runs off both sides of the screen. Each is a steel hoop twice as wide as it is tall (1 m by
+   50 cm), about a third of the height of whatever is lined up behind it: here, the heading.
+   Lying flat, as below, is its resting state. js/main.js stands it up first. */
+.gate-line { position: relative; --hoop: clamp(1.05rem, 0.8rem + 1vw, 1.75rem); font-size: clamp(3.25rem, 2rem + 6vw, 6rem); }
+.gate-line .contact-title { font-size: inherit; }
+.gate {
+  position: absolute; z-index: 1; left: 50%; bottom: -0.1em; transform: translateX(-50%);
+  height: var(--hoop); display: flex; justify-content: center;
+  pointer-events: none;
+}
+.gate::after { /* the steel base the gates are hinged to */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.25rem; height: 0.25rem; background: var(--paper);
+}
+.gate i {
+  flex: none; box-sizing: border-box; width: calc(var(--hoop) * 2); margin-inline: calc(var(--hoop) * 0.045);
+  border: clamp(2px, var(--hoop) * 0.13, 4px) solid var(--paper); border-bottom: 0; border-radius: 0.3rem 0.3rem 0 0;
+  transform-origin: 50% 100%; transform: perspective(14rem) rotateX(74deg);
 }
 .contact-body { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
 .contact-body > p { font-size: 1.15rem; font-weight: 500; }
@@ -930,7 +948,9 @@ a.ride-cal:hover { color: var(--orange-text); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; width: 100%; }
 
 @media (min-width: 64em) {
-  .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  .contact-body { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); }
+  .contact-actions { align-self: start; }
+  .contact-body .contact-list { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
 }
 
 /* ---------- footer ---------- */
@@ -1064,27 +1084,20 @@ a.ride-cal:hover { color: var(--orange-text); }
     transition: opacity 0.1s linear 0.25s, transform 0.4s var(--ease-out) 0.25s;
   }
 
-  /* The starting gate. Gates fall with gravity (they speed up, unlike everything else here),
-     and the heading prints as they hit the ground. */
-  .gate {
-    position: absolute; left: -60vw; bottom: -0.12em; z-index: 1;
-    width: 170vw; height: calc(100% + 0.42em);
-    display: flex; gap: 0.6rem;
-    perspective: 60rem; perspective-origin: 50% 0;
-    pointer-events: none;
-  }
-  .gate i {
-    flex: 0 0 2.65rem;
-    border: 0.42rem solid var(--paper); border-bottom: 0; border-radius: 2px 2px 0 0;
-    transform-origin: 50% 100%;
-  }
-  .gate.is-down i {
-    transform: rotateX(-92deg); opacity: 0;
-    transition: transform 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) calc(var(--late) * 70ms), opacity 0.08s linear calc(var(--late) * 70ms + 380ms);
+  /* The starting gate drops: every gate at once, off one lever, backwards towards the riders.
+     It falls with gravity (it speeds up, unlike everything else here) and rattles as it lands,
+     and the heading prints as it hits the ground. */
+  .gate.is-up i { transform: perspective(14rem) rotateX(12deg); }
+  .gate.is-dropping i { animation: gate-drop 0.52s calc(var(--late) * 26ms) both; }
+  @keyframes gate-drop {
+    0%   { transform: perspective(14rem) rotateX(12deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+    52%  { transform: perspective(14rem) rotateX(74deg); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+    72%  { transform: perspective(14rem) rotateX(58deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+    100% { transform: perspective(14rem) rotateX(74deg); }
   }
   .motion .contact-title.will-reveal:not(.is-in)::before { visibility: visible; transform: translate(0.075em, 0.055em); }
-  .motion .contact-title.will-reveal.is-in::before { animation: plate-true 0.95s var(--ease-out) 0.36s both; }
-  .motion .contact-title.will-reveal.is-in .plate { animation-delay: 0.36s; }
+  .motion .contact-title.will-reveal.is-in::before { animation: plate-true 0.95s var(--ease-out) 0.28s both; }
+  .motion .contact-title.will-reveal.is-in .plate { animation-delay: 0.28s; }
   @keyframes plate-true {
     from { visibility: visible; transform: translate(0.075em, 0.055em); }
     99%  { visibility: visible; }

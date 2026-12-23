@@ -218,7 +218,7 @@ The join between two inks: ten staggered rows of dots, solid at the ink and shri
 The page's signature moment (`js/lap.js`). The track is a black band drawn from the club's traced layout, never smoothed or redrawn. The rider is the reel's knobby wheel. It lays a paper-coloured tyre print, throws black dirt when you ride forward, and rolls backwards when you scroll up. The ground is a halftone screen in text-weight orange that swells as the camera moves in, the way a poster's dots do up close. A small black map in the corner shows the ridden part in lit orange. A **Skip to ride dates** link is there until the lap is done. Primary buttons on the orange field are black with paper text.
 
 ### Starting gate
-A row of paper-coloured gates standing across "See you at the gate." They hold for a beat when you arrive, then drop, and are removed. The heading can be read through them the whole time.
+One long, low gate with "See you at the gate." lined up behind it, like riders at the start. It keeps the real thing's proportions, taken from the FIM's circuit standards and photos of gates in use: at least 40 gates in one unbroken row, each a steel hoop twice as wide as it is tall (1 m by 50 cm), hinged to a base on the ground. The row always runs off both sides of the screen, because a gate's length is what makes it look like one. Never draw it as tall bars or a short fence. It holds for a beat when you arrive, then every gate drops together, backwards, with a small rattle. It stays lying flat as the line under the heading, which is also how it looks with reduced motion and on paper.
 
 ### Merch stamp
 "Coming soon" in lit orange display type inside a thick box of the same colour, turned 3 degrees, like a rubber stamp. Use it only for a real status, and only once on the page.
@@ -252,7 +252,7 @@ Every effect is one of two ideas: **the poster being printed** (ink pulls, stamp
 - **The phone menu is pulled down** like a sheet, and its links follow.
 - **Buttons fill like a squeegee pull.** On hover, the fill wipes left to right (0.32s in, 0.16s out).
 
-Motion uses the easing `cubic-bezier(0.16, 1, 0.3, 1)`, with two exceptions. The page wipe eases in and out so the ink band crosses at a steady pace. The gates speed up as they fall, because gravity does.
+Motion uses the easing `cubic-bezier(0.16, 1, 0.3, 1)`, with two exceptions. The page wipe eases in and out so the ink band crosses at a steady pace. The gate speeds up as it falls, because gravity does.
 
 With reduced motion turned on, nothing moves. The page appears as the finished print, the lap is a plain map beside its heading, links scroll straight to their section, the reel shows its poster with a **Play reel** button, and a row you jump to keeps a static orange tint. Data Saver gets the same poster and button, so the video is never downloaded unasked. Without JavaScript the lap is a plain map too. On paper the page always prints as the finished poster: the motion styles are for screens only, so nothing is left waiting to be scrolled to.
 
