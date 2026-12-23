@@ -307,7 +307,8 @@
       var li = el('li', 'crew-member');
       var photo = el('div', 'crew-photo');
       if (m.photo) {
-        photo.className = 'crew-photo print';
+        photo.className = 'crew-photo print print--scroll';
+        photo.setAttribute('data-reveal', '');
         var img = el('img');
         img.src = m.photo; img.alt = 'Portrait of ' + m.name; img.loading = 'lazy';
         img.width = 400; img.height = 400;
@@ -365,7 +366,9 @@
      Starts only after the page has loaded, so the video never competes with the
      page for bandwidth. Reduced motion or Data Saver: the poster stays, and the
      button offers Play. It can always be paused (WCAG 2.2.2), and it pauses
-     itself while scrolled out of view. */
+     itself while scrolled out of view. If the video can't load at all (a browser
+     that can't play it, or the page opened as a file instead of from a server),
+     the poster stays and the button goes away. */
   (function heroReel() {
     var fig = $('[data-hero-reel]');
     var video = fig && $('video', fig);
@@ -384,15 +387,23 @@
       var p = video.play();
       // autoplay can still be refused (iOS Low Power Mode): fall back to the Play button
       if (p && p.catch) p.catch(function () { held = true; show(false); });
+      // Asked to play, and a moment later there's still no file it can use
+      setTimeout(function () { if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable(); }, 1500);
     }
     video.addEventListener('playing', function () { fig.classList.add('has-frames'); show(true); });
     video.addEventListener('pause', function () { if (!offscreen) show(false); });
+    function unavailable() { held = true; btn.hidden = true; }
     btn.addEventListener('click', function () {
-      if (video.paused) { held = false; play(); }
+      if (video.error) video.load(); // it broke off part-way: fetch it again
+      if (video.paused || video.error) { held = false; play(); }
       else { held = true; video.pause(); }
     });
+    video.addEventListener('error', function () { show(false); });
     show(false);
     btn.hidden = false;
+    // The browser tries each <source> in order, so an error on the last one means none of them work.
+    var sources = $all('source', video);
+    if (sources.length) sources[sources.length - 1].addEventListener('error', unavailable);
 
     function start() { if (!held) play(); }
     if (document.readyState === 'complete') start();
@@ -407,25 +418,119 @@
     }
   })();
 
-  /* ---------- section reveals ---------- */
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var targets = $all('[data-reveal]');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    targets.forEach(function (t) {
-      // Anything already on screen at load stays put; only below-the-fold content reveals.
-      var r = t.getBoundingClientRect();
-      if (r.top < window.innerHeight) { t.classList.add('is-in'); return; }
-      t.classList.add('will-reveal');
-      io.observe(t);
+  /* ---------- print as you arrive ----------
+     Anything marked data-reveal waits until it scrolls into view, then css plays its one
+     print move: an ink pull, a stamp, a rule being drawn. Whatever is already on screen at
+     load stays put. data-reveal="30" waits until it's 30% of the way up the screen. */
+  var canReveal = !reduceMotion && 'IntersectionObserver' in window;
+  var watchers = {};
+  function reveal(node) {
+    node.classList.add('is-in');
+    Object.keys(watchers).forEach(function (k) { watchers[k].unobserve(node); });
+  }
+  function watcher(up) {
+    if (!watchers[up]) {
+      watchers[up] = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) reveal(en.target); });
+      }, { rootMargin: '0px 0px -' + up + '% 0px' });
+    }
+    return watchers[up];
+  }
+  if (canReveal) {
+    var desktop = window.matchMedia('(min-width: 64em)').matches;
+
+    // Headings print in two passes: the second ink first, a little out of register, then the
+    // main ink pulled over it. The words are only in the page once; the second plate is css.
+    $all('.section-title, .contact-title, #lap-title').forEach(function (h) {
+      var plate = el('span', 'plate');
+      while (h.firstChild) plate.appendChild(h.firstChild);
+      h.appendChild(plate);
+      h.classList.add('two-plate');
+      h.setAttribute('data-plate', plate.textContent);
+      if (!h.matches('.contact-title')) h.setAttribute('data-reveal', '14'); // the starting gate reveals that one
+    });
+    // On computers the About section starts as the bare photo, then its green is pulled across.
+    if (desktop) {
+      $('#about').setAttribute('data-reveal', '38');
+      $('#about-title').setAttribute('data-reveal', '42');
+    }
+    $all('.fee').forEach(function (f) { f.setAttribute('data-reveal', ''); }); // no waiting: a price must never look missing
+    $all('.price').forEach(function (col, i) { col.style.setProperty('--i', i); });
+    $all('.expect-list > div, .info-block').forEach(function (b) { b.setAttribute('data-reveal', ''); });
+    $all('.expect-list > div').forEach(function (b, i) { b.style.setProperty('--i', i); });
+    $all('.crew-member').forEach(function (m, i) { m.style.setProperty('--i', i % 2); });
+    $all('.merch-stamp').forEach(function (s) { s.setAttribute('data-reveal', '12'); });
+
+    $all('[data-reveal]').forEach(function (n) {
+      if (n.getBoundingClientRect().top < window.innerHeight) { n.classList.add('is-in'); return; }
+      n.classList.add('will-reveal');
+      watcher(n.getAttribute('data-reveal') || '8').observe(n);
     });
   }
+
+  /* ---------- the starting gate ----------
+     A row of gates stands across "See you at the gate." Once you're there, they hold for a
+     beat, drop, and the heading prints. The words can be read through the gates throughout. */
+  (function startingGate() {
+    var title = $('.contact-title');
+    if (!title || !canReveal || title.getBoundingClientRect().top < window.innerHeight) return;
+    title.classList.add('will-reveal');
+    var gate = el('span', 'gate');
+    gate.setAttribute('aria-hidden', 'true');
+    for (var n = Math.ceil(window.innerWidth * 1.6 / 52); n > 0; n--) {
+      var arm = el('i');
+      arm.style.setProperty('--late', Math.random().toFixed(2)); // no two gates fall quite together
+      gate.appendChild(arm);
+    }
+    title.appendChild(gate);
+    var arrive = new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      arrive.disconnect();
+      setTimeout(function () { gate.classList.add('is-down'); title.classList.add('is-in'); }, 450);
+      setTimeout(function () { gate.remove(); }, 1600);
+    }, { threshold: 0.6, rootMargin: '0px 0px -14% 0px' });
+    arrive.observe(title);
+  })();
+
+  /* ---------- where you are ----------
+     Marks the section you're reading in the menu. On computers an orange mark also slides
+     along the masthead's black rule to sit under that link. */
+  (function whereYouAre() {
+    var bar = $('.masthead');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var links = {}, current = null;
+    $all('.nav-list a').forEach(function (a) { links[a.hash.slice(1)] = a; });
+    links.lap = links.about; // the lap is part of "The track"
+    var mark = el('span', 'nav-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    bar.appendChild(mark);
+    function place(from) {
+      if (!current) { mark.style.transform = mark.style.transform.replace(/scaleX\(.*\)/, 'scaleX(0)'); return; }
+      var a = current.getBoundingClientRect();
+      var x = 'translateX(' + (a.left - bar.getBoundingClientRect().left).toFixed(1) + 'px) ';
+      if (from === 'none') { // nothing was marked, so grow the mark in place instead of sliding it over
+        mark.style.transition = 'none';
+        mark.style.transform = x + 'scaleX(0)';
+        void mark.offsetWidth;
+        mark.style.transition = '';
+      }
+      mark.style.transform = x + 'scaleX(' + (a.width / 100).toFixed(4) + ')'; // the mark is 100px wide
+    }
+    var reading = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var link = links[en.target.id] || null, was = current;
+        if (link === was) return;
+        if (was) was.removeAttribute('aria-current');
+        if (link) link.setAttribute('aria-current', 'true');
+        current = link;
+        place(was ? '' : 'none');
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    $all('main > section').forEach(function (s) { reading.observe(s); });
+    window.addEventListener('resize', function () { place(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (current) place(); });
+  })();
 
   /* ---------- track photo pan ----------
      On a computer, the About section's background photo follows the mouse
@@ -514,6 +619,29 @@
       bar();
     }
     if (img.complete && img.naturalWidth) centre(); else img.addEventListener('load', centre);
+
+    // The first time it comes into view, the photo glides to the middle from one side, which
+    // shows there's more of it to see. Touching it stops the glide.
+    if (canReveal) {
+      var glide = 0;
+      var stop = function () { if (glide) { cancelAnimationFrame(glide); glide = 0; start = sc.scrollLeft; } };
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (type) { sc.addEventListener(type, stop, { passive: true }); });
+      var firstLook = new IntersectionObserver(function (entries) {
+        if (!entries[entries.length - 1].isIntersecting || start === null) return;
+        firstLook.disconnect();
+        if (fig.classList.contains('is-moved')) return;
+        var max = sc.scrollWidth - sc.clientWidth, began = 0;
+        start = null; // the glide isn't the visitor's own swipe, so the hint stays up
+        glide = requestAnimationFrame(function step(now) {
+          began = began || now;
+          var t = Math.min((now - began) / 1700, 1);
+          sc.scrollLeft = max * (0.5 - 0.34 * Math.pow(1 - t, 4));
+          if (t < 1) { glide = requestAnimationFrame(step); return; }
+          glide = 0; start = sc.scrollLeft;
+        });
+      }, { threshold: 0.45 });
+      firstLook.observe(fig);
+    }
     sc.addEventListener('scroll', function () {
       bar();
       if (start !== null && Math.abs(sc.scrollLeft - start) > 24) fig.classList.add('is-moved');
@@ -521,36 +649,82 @@
     window.addEventListener('resize', bar);
   })();
 
-  /* ---------- date band: show where a jump lands ---------- */
-  (function jumpFeedback() {
-    var band = $('[data-date-run-list]');
+  /* ---------- page jumps ----------
+     A link to a faraway section pulls it across the screen like a fresh print: the old page
+     is wiped away, a band of orange ink follows, and the new section comes out from under it
+     (see css, "Page jumps"). Nearby links, and browsers without view transitions, scroll
+     smoothly as normal. Links to a ride date also show which row they landed on. */
+  (function jumps() {
+    if (reduceMotion) return;
     var list = $('[data-ride-list]');
-    if (!band || !list || reduceMotion) return;
-    band.addEventListener('click', function (e) {
-      var a = e.target.closest('a');
-      var row = a && document.getElementById(a.hash.slice(1));
-      if (!row) return;
-      // Print the whole list at once so its entrance doesn't compete with the landing.
+    var latest = null;
+
+    // Print the whole list at once so its entrance doesn't compete with the landing.
+    function printList() {
       list.classList.add('is-jumping');
-      $all('.ride.will-reveal', list).forEach(function (r) {
-        r.classList.add('is-in');
-        if (io) io.unobserve(r);
-      });
+      $all('.ride.will-reveal', list).forEach(reveal);
       requestAnimationFrame(function () {
         requestAnimationFrame(function () { list.classList.remove('is-jumping'); });
       });
-      // Flash the row once the smooth scroll has actually arrived.
       $all('.ride.is-landed', list).forEach(function (r) { r.classList.remove('is-landed'); });
+    }
+    function land(row) {
+      void row.offsetWidth; // restart the animation on repeat clicks
+      row.classList.add('is-landed');
+    }
+    // Runs once the smooth scroll has actually arrived.
+    function afterScroll(fn) {
       var done = false;
-      function land() {
+      function once() {
         if (done) return;
         done = true;
-        window.removeEventListener('scrollend', land);
-        void row.offsetWidth; // restart the animation on repeat clicks
-        row.classList.add('is-landed');
+        window.removeEventListener('scrollend', once);
+        fn();
       }
-      window.addEventListener('scrollend', land);
-      setTimeout(land, 1000);
+      window.addEventListener('scrollend', once);
+      setTimeout(once, 1000);
+    }
+
+    // While the ink is moving, the browser sends every click to the page itself. So finish the
+    // wipe at once, and hand the click to whatever is really under the pointer.
+    function passOn(e) {
+      latest.skipTransition();
+      latest.finished.then(function () {
+        var under = document.elementFromPoint(e.clientX, e.clientY);
+        var control = under && under.closest('a, button, summary');
+        if (control) control.click();
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.target === root && root.hasAttribute('data-jump')) { passOn(e); return; }
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest('a[href^="#"]');
+      var target = a && !a.classList.contains('skip-link') && document.getElementById(a.hash.slice(1));
+      if (!target) return;
+      var row = target.classList.contains('ride') ? target : null;
+      if (row) printList();
+
+      var distance = target.getBoundingClientRect().top;
+      if (!document.startViewTransition || Math.abs(distance) < window.innerHeight * 1.2) {
+        if (row) afterScroll(function () { land(row); });
+        return;
+      }
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      root.setAttribute('data-jump', distance < 0 ? 'back' : 'on');
+      var wipe = latest = document.startViewTransition(function () {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        // Move the keyboard along too, as a normal link would.
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+      function over() {
+        if (latest === wipe) root.removeAttribute('data-jump');
+        if (row) land(row);
+      }
+      wipe.ready.catch(function () {}); // skipped, e.g. by a second click: the jump itself still happens
+      wipe.finished.then(over, over);
     });
   })();
 })();

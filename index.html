@@ -121,9 +121,9 @@
              width="1440" height="1080" alt="" fetchpriority="high">
         <video class="hero-reel-video" muted loop playsinline preload="none" disablepictureinpicture
                width="1440" height="1080" aria-hidden="true">
-          <source src="video/hero-reel-720.webm" type="video/webm" media="(max-width: 47.99em)">
+          <source src="video/hero-reel-720.webm" type='video/webm; codecs="vp9"' media="(max-width: 47.99em)">
           <source src="video/hero-reel-720.mp4" type="video/mp4" media="(max-width: 47.99em)">
-          <source src="video/hero-reel.webm" type="video/webm">
+          <source src="video/hero-reel.webm" type='video/webm; codecs="vp9"'>
           <source src="video/hero-reel.mp4" type="video/mp4">
         </video>
         <figcaption class="visually-hidden">A 15-second IrishHillsMX reel: the name slams in, the track map draws itself, a rider jumps in front of the sun, and the logo stamps in with "See you at the gate."</figcaption>
@@ -191,8 +191,47 @@
       </div>
     </section>
 
+    <!-- ============================== RIDE ONE LAP ============================== -->
+    <!-- The club's real track layout: the same traced lap as the reel (reel/assets/irish-hills-mx-track-points.json),
+         435 points in race order, used exactly as traced. js/lap.js pins this section and rides the lap as the
+         visitor scrolls. Without it, or with reduced motion, the printed map below is the whole section.
+         The lap's length isn't shown: the owners haven't confirmed it. -->
+    <section class="lap edge-down" id="lap" aria-labelledby="lap-title" data-lap>
+      <div class="lap-stage">
+        <canvas class="lap-canvas" aria-hidden="true"></canvas>
+
+        <div class="lap-copy">
+          <h2 class="lap-title" id="lap-title">Ride one&nbsp;lap</h2>
+          <p class="lap-lede">This is the real layout of the main track, traced from satellite images.</p>
+          <p class="lap-hint">
+            Scroll to ride it
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </p>
+        </div>
+
+        <div class="lap-done">
+          <p class="lap-title lap-done-title">That's one lap.</p>
+          <a class="btn btn-primary" href="#rides">
+            See all ride dates
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <figure class="lap-map">
+          <svg viewBox="36 76 952 571" role="img" aria-label="Map of the IrishHillsMX main track seen from above: one closed lap with long straights and several hairpin turns.">
+            <defs><path id="lap-line" pathLength="1" d="M219.6 214.3L227.2 219.2L235.2 227.2L243.6 235.6L252.2 243.7L261.2 251L270.1 258.3L278.3 266.4L285.9 275.2L292.8 284.4L298.6 293.9L303 304.1L305.9 314.9L307.6 326.1L307.3 337.3L304.3 347.9L298.9 357.7L292.5 367L285.5 376.1L278.2 384.8L270.3 391.9L260.9 396.6L250.3 400.7L239.4 404.7L228.3 407.6L217 409.5L205.6 410.3L194.3 409.3L183.2 407.1L172.2 404.6L161.4 401.9L150.6 398.9L139.9 395.6L129.6 391.7L119.3 387.5L108.9 383.7L98.5 379.9L88.2 375.7L78.1 371.5L68.3 370.1L59.9 374.6L54.5 383.7L51.6 394.4L50.3 405.9L50 417.6L50.4 429.4L50.7 441.3L51.2 453.1L52.2 464.7L53.7 476L54.9 487.5L54.8 498.9L53.4 510.2L51.8 521.5L51.3 533L52.7 544.3L56 554.9L60.9 564.9L67.3 574.3L75.1 583L83.5 591.3L92.5 598.7L102.2 604.2L112.9 607.4L124.3 608.6L135.9 608.1L147 605.9L157.6 602.5L168.1 599L178.9 596.1L189.7 593.1L200.3 589.7L210.9 586.4L221.7 583.5L232.7 581L243.7 578.6L254.7 576.3L265.8 574.2L277.1 572.4L288.6 571.3L300.4 570.8L312.1 570.6L323.4 571.7L334.2 574.5L344.5 578.7L354.4 583.7L364.2 589L374.1 594.1L384.1 598.8L394.3 603.2L404.4 607.9L414.3 612.8L424.4 617.5L434.5 622.1L444.7 626.5L455.1 630.2L465.9 632.5L476.6 631.7L485.5 626.4L491.9 617.7L497 607.9L501.5 597.7L505.3 587.3L508.1 576.5L510 565.3L511 553.7L511.4 542L511.1 530.2L510.7 518.4L510.1 506.7L509.2 495.1L508.3 483.4L507.7 471.7L507.1 459.9L506.8 448.1L506.4 436.2L505.7 424.5L504.7 412.9L503.3 401.5L501.4 390.3L499.6 379L498.4 367.5L497.9 355.7L498 343.8L497.8 332.1L496.8 320.6L496 309L496.1 297.2L496.9 285.5L498.6 274.2L501.4 263.4L506.5 253.7L514.3 246.2L524.2 242L534.8 242.1L544.1 246.6L549.6 255.2L551.5 266.3L551.9 278.1L552.3 290L552.8 301.8L553.8 313.5L554.6 324.8L554.9 335.6L558 345.2L565.5 352.7L575 358.4L585.2 362.7L595.9 365.7L607.1 367.7L618.6 368.9L630.3 369.6L642.2 369.9L654.2 369.9L666.1 369.9L678 369.5L689.7 368.7L701.3 367.8L713 367.1L724.7 366.4L736 364.8L747 362.2L757.9 359.7L769 359.1L779.5 361.8L788.2 368.3L794.6 377.3L800.2 386.9L805.9 396.5L810.9 406.5L815.3 416.7L819.7 426.8L823.9 437.1L827.4 447.7L829.9 458.6L831.3 470L831.8 481.8L832.4 493.6L834.4 504.7L838.5 515.1L844.2 524.7L851.2 533.8L858.7 542.7L866.7 551.1L875.5 558.4L885 564.5L895 569.3L905.7 572.3L916.9 573.1L927.1 570.7L933.7 563.8L936.1 553.3L936.1 541.8L934.2 530.6L930.7 520.1L926.9 509.6L923.5 499.1L920.3 488.4L917.4 477.6L914.8 466.7L912.5 455.6L910.1 444.6L907.5 433.7L904.8 422.8L902.6 411.7L901.1 400.3L900.2 388.7L899.2 377.1L897.7 365.7L895.3 354.7L891.6 344.3L886.6 334.3L880.8 324.7L874.4 315.4L867.4 306.3L860.4 297.2L854.3 287.7L849.1 277.9L844.4 267.8L841.3 257.1L840 246L841.6 235.7L848.2 229.1L858.2 227.9L868.6 231L877.7 237.2L884.5 245.9L889 256.1L892.4 266.7L895.5 277.3L898.8 288L902.2 298.6L905.9 309L909.9 319.4L914.5 329.5L919.9 339.2L926.5 348.4L934.6 356.4L944.1 362.2L954.4 364.9L963.6 362.5L969.6 354.7L972.4 344.1L973.4 332.6L973.3 320.8L971.9 309.4L969.6 298.4L966.9 287.5L963.6 276.9L959.8 266.5L956.3 255.9L953.7 245L952 233.7L950.5 222.3L949 210.9L947.3 199.6L945.6 188.4L944.3 176.9L943.6 165.2L943 153.4L942.1 141.8L939.6 130.8L934.8 120.8L928.2 111.6L920.3 103.2L911.1 96.5L900.9 92.3L889.6 90.4L877.8 90L865.9 90.2L854.4 91.4L843.5 94L832.8 97.1L822.2 100.6L811.8 104.3L801.4 108.2L791.2 112.5L780.9 116.7L770.5 120.5L759.8 123.7L749.3 127.2L739 131.3L728.8 135.6L718.4 139.7L708.1 143.6L697.8 147.9L687.8 152.7L677.8 157.5L667.7 162L657.4 166.2L647.1 170.2L636.7 174.1L626.4 178.1L616 182L605.4 185.5L594.8 188.8L584.3 192.4L573.5 195.4L562.3 197.2L550.5 197.8L538.6 198L526.7 198.2L515 198.9L503.6 200.4L492.7 203.1L482.7 207.8L473.4 214.4L464.4 221.7L455.6 229.3L447.2 237.3L440.1 246.2L435 256.1L432.2 267L430.9 278.5L430.5 290.4L430.2 302.4L430.1 314.3L430.5 326.1L431.6 337.6L433.4 348.8L435.8 359.8L438.8 370.6L442 381.3L445.2 392L448.4 402.6L451.7 413.3L455.5 423.7L459.6 434L463.6 444.3L467.5 454.7L471.5 465.1L475.6 475.4L479.1 485.9L482 496.7L484.2 507.8L485.4 519.3L485.7 531.2L485.7 543.1L485.1 554.9L483.2 566.1L479.8 576.7L475.1 586.7L469 596L460.9 603.7L451.1 608.5L440.3 609.4L429.8 606.5L420.7 600.3L413.4 591.9L407.7 582.3L403.3 572.1L400.3 561.4L398.4 550.2L396.6 538.9L393.6 528.1L388.6 518.3L381.3 509.7L372.4 502.7L362.5 497.8L351.5 495.7L340.3 496.5L329.4 499.2L318.8 502.6L308.2 505.9L297.5 509.1L286.7 512L275.7 514.4L264.4 516L252.8 517.1L241.1 517.7L229.2 517.9L217.2 517.9L205.3 517.6L193.9 516.2L183.9 512.7L178.2 505.9L179.7 497.2L187 489.9L196.6 484.5L206.8 480.1L217.2 476.1L227.6 472.3L238.2 468.9L249 466.2L260.2 464.2L271.5 462.4L282.5 460L293.1 456.8L303.8 453.4L314.6 450.7L325.6 448.3L336.3 445.2L346.8 441.3L357.1 437.4L367.6 433.7L377.9 429.6L387.9 424.7L397.5 419.1L406.6 412.4L414.4 404.3L420 394.8L423.1 384.1L423.8 372.9L421.8 362L418.1 351.5L413.2 341.5L407.6 331.9L401 322.6L393.3 314.1L384.7 306.1L376 298.1L367.5 289.7L358.8 281.6L350.3 273.7L342.2 265.3L334.2 256.6L325.8 248.2L317.1 240.4L308 233.4L298.5 227.2L288.9 221.5L279.2 215.9L269.5 210.3L259.7 204.9L249.8 200L239.7 195.3L229.7 190.6L219.6 185.9L209.8 181.7L201.1 181.1L196.5 187.2L197.5 197.1L203.1 206L210.2 211.9L217.2 213.7Z"/></defs>
+            <use class="lap-band" href="#lap-line"/>
+            <use class="lap-ridden" href="#lap-line"/>
+            <circle class="lap-here" r="22"/>
+          </svg>
+        </figure>
+
+        <a class="lap-skip" href="#rides">Skip to ride dates</a>
+      </div>
+    </section>
+
     <!-- ============================== RIDE DATES ============================== -->
-    <section class="rides" id="rides" aria-labelledby="rides-title">
+    <section class="rides edge-down" id="rides" aria-labelledby="rides-title">
       <div class="wrap">
         <div class="rides-head">
           <h2 class="section-title" id="rides-title" data-rides-title>Ride dates</h2>
@@ -218,7 +257,7 @@
     </section>
 
     <!-- ============================== PRICES ============================== -->
-    <section class="prices section-ink" id="prices" aria-labelledby="prices-title">
+    <section class="prices section-ink edge-up" id="prices" aria-labelledby="prices-title">
       <div class="wrap">
         <h2 class="section-title" id="prices-title">Rider fees</h2>
         <!-- Filled in from js/site-data.js (fees) -->
@@ -229,7 +268,7 @@
     </section>
 
     <!-- ============================== TRACK INFO ============================== -->
-    <section class="info" id="info" aria-labelledby="info-title">
+    <section class="info edge-down" id="info" aria-labelledby="info-title">
       <div class="wrap info-grid">
         <div class="info-aside">
           <h2 class="section-title" id="info-title">Know before you go</h2>
@@ -299,7 +338,7 @@
 
     <!-- ============================== CREW ============================== -->
     <!-- Filled in from js/site-data.js (crew). Edit the names and positions there. -->
-    <section class="crew section-green" id="crew" aria-labelledby="crew-title">
+    <section class="crew section-green edge-up" id="crew" aria-labelledby="crew-title">
       <div class="wrap">
         <div class="crew-head">
           <h2 class="section-title" id="crew-title">Meet the crew</h2>
@@ -311,11 +350,11 @@
 
     <!-- ============================== MERCH ============================== -->
     <!-- When merch is ready, replace the "Coming soon" text below with what's for sale and how to buy it. -->
-    <section class="merch section-ink" id="merch" aria-labelledby="merch-title">
+    <section class="merch section-ink edge-up" id="merch" aria-labelledby="merch-title">
       <div class="wrap merch-grid">
         <h2 class="section-title" id="merch-title">Merch</h2>
         <div class="merch-body">
-          <p class="merch-soon">Coming soon</p>
+          <p class="merch-soon"><span class="merch-stamp">Coming soon</span></p>
           <p>IrishHillsMX merch is on the way. Watch the Facebook group for the drop.</p>
           <a class="btn btn-primary" data-group-link href="https://www.facebook.com/groups/1685273218427270/" target="_blank" rel="noopener">
             Follow the group for updates<span class="visually-hidden"> (opens in a new tab)</span>
@@ -326,7 +365,7 @@
     </section>
 
     <!-- ============================== CONTACT ============================== -->
-    <section class="contact section-green" id="contact" aria-labelledby="contact-title">
+    <section class="contact section-green edge-down" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <h2 class="contact-title" id="contact-title">See you at the gate.</h2>
         <div class="contact-body">
@@ -364,5 +403,6 @@
 
   <script src="js/site-data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/lap.js"></script>
 </body>
 </html>
