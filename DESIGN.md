@@ -220,6 +220,9 @@ The page's signature moment (`js/lap.js`). The track is a black band drawn from 
 ### Starting gate
 One long, low gate with "See you at the gate." lined up behind it, like riders at the start. It keeps the real thing's proportions, taken from the FIM's circuit standards and photos of gates in use: at least 40 gates in one unbroken row, each a steel hoop twice as wide as it is tall (1 m by 50 cm), hinged to a base on the ground. The row always runs off both sides of the screen, because a gate's length is what makes it look like one. Never draw it as tall bars or a short fence. It holds for a beat when you arrive, then every gate drops together, backwards, with a small rattle. It stays lying flat as the line under the heading, which is also how it looks with reduced motion and on paper.
 
+### Donate jump
+An idea for the owners, for looks only (`js/donate.js`). The **Donate** button is the flat top of a tabletop jump: an orange block at poster scale (`3.25rem` to `6rem` tall, display type) with a curved ink ramp on each side, standing on a strip of ink ground. The reel's bike and rider wait beside it. Hovering fills the button with ink, so the jump becomes one solid shape, and the rider revs. Pressing it pops loose change out of the top, and the rider hits the ramp and clears the button: straight the first time, then a backflip, then a double. Nothing moves until you arrive, and it all stops once the rider is parked again. The focus ring sits inside the button so the ramps never hide it. With reduced motion the rider is simply parked there.
+
 ### Merch stamp
 "Coming soon" in lit orange display type inside a thick box of the same colour, turned 3 degrees, like a rubber stamp. Use it only for a real status, and only once on the page.
 
@@ -230,7 +233,7 @@ Placeholder text gets a dashed underline, and a small dashed box reading "Placeh
 A sticky paper masthead with a 2px black bottom rule. It has the wordmark on the left and uppercase condensed links on the right; hovering a link draws an underline across it. An orange mark sits on the masthead's black rule under the section you're reading, and slides along the rule as you move through the page. Below 48em the links collapse into a black Menu button that opens a full-width list, and Escape closes it.
 
 ### Motion
-Every effect is one of two ideas: **the poster being printed** (ink pulls, stamps, two plates coming into register) or **riding the track** (the lap, the starting gate).
+Every effect is one of two ideas: **the poster being printed** (ink pulls, stamps, two plates coming into register) or **riding the track** (the lap, the starting gate, the Donate jump).
 
 **The signature moment** is Ride one lap. It follows the scroll, so the visitor sets the speed. The page still scrolls normally, and nothing takes over the wheel.
 

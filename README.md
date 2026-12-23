@@ -103,6 +103,13 @@ The orange **Ride one lap** section shows the main track's real layout. Scrollin
 
 Everything else that moves is in the "MOTION" part of `css/styles.css` and in `js/main.js`. None of it needs editing to update dates, fees or the crew. Visitors who have asked their device for reduced motion get the finished page with nothing moving, and the lap as a plain map.
 
+## The Donate button (an idea, for looks only)
+
+The **Kick in a few bucks** section, just above Contact, is there to show the owners an idea. **The Donate button takes no money and links nowhere.** Pressing it only sends a rider over the button, with a backflip on the second press and a double on the third. A note under it says donations aren't set up yet.
+
+- **To remove it,** delete the `DONATE` section from `index.html` along with the `js/donate.js` line near the bottom of the file.
+- **To make it real,** the owners first need to choose where donations are taken and what the page should say about them. Then the button becomes a link to that place, and the "aren't set up yet" note goes.
+
 ## Photos
 
 The About and Track info photos are the club's own, shown in full colour. The link-preview image is still a free stock photo from Unsplash. To swap a photo, keep the same file name in `images/`:

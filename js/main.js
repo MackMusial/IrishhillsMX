@@ -716,6 +716,9 @@
         return;
       }
       e.preventDefault();
+      // If the page is still gliding from the last link or the Tab key, stop it here. Otherwise
+      // that glide finishes after the jump and drags the page away from where it landed.
+      window.scrollTo({ top: window.scrollY, behavior: 'instant' });
       if (location.hash !== a.hash) history.pushState(null, '', a.hash);
       root.setAttribute('data-jump', distance < 0 ? 'back' : 'on');
       var wipe = latest = document.startViewTransition(function () {

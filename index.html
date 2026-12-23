@@ -364,6 +364,27 @@
       </div>
     </section>
 
+    <!-- ============================== DONATE ============================== -->
+    <!-- FOR LOOKS ONLY. An idea to show the owners: the button takes no money and links nowhere.
+         The button is the flat top of a jump, and js/donate.js brings the rider. To remove the idea,
+         delete this section and the js/donate.js line near the bottom of the file.
+         To make it real one day, turn the button into a link to wherever donations are taken, and
+         delete the "aren't set up yet" note. -->
+    <section class="donate edge-down" id="donate" aria-labelledby="donate-title" data-donate>
+      <div class="wrap">
+        <h2 class="section-title" id="donate-title">Kick in a few bucks.</h2>
+        <div class="donate-jump">
+          <svg class="donate-ramp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50 100 100 0V100Z"/></svg>
+          <button class="btn btn-primary donate-btn" type="button" aria-describedby="donate-note">Donate</button>
+          <svg class="donate-ramp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 100 100 100H0Z"/></svg>
+        </div>
+      </div>
+      <div class="donate-ground">
+        <p class="wrap" id="donate-note"><span class="ph">Donations aren't set up <span class="ph-end">yet. <span class="ph-tag">Placeholder</span></span></span></p>
+      </div>
+      <canvas class="donate-canvas" aria-hidden="true"></canvas>
+    </section>
+
     <!-- ============================== CONTACT ============================== -->
     <section class="contact section-green edge-down" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
@@ -408,5 +429,6 @@
   <script src="js/site-data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/lap.js"></script>
+  <script src="js/donate.js"></script>
 </body>
 </html>

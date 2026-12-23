@@ -502,7 +502,7 @@ main { overflow-x: clip; }
 }
 .edge-up::before { bottom: calc(100% - 1px); }
 .edge-down::before, .about::after { top: -1px; transform: scaleY(-1); }
-.about, .prices, .merch, .info, .contact { --edge: var(--ink); }
+.about, .prices, .merch, .info, .donate, .contact { --edge: var(--ink); }
 .crew, .lap { --edge: var(--green); }
 .rides { --edge: var(--orange); }
 @media (min-width: 64em) {
@@ -872,6 +872,38 @@ a.ride-cal:hover { color: var(--orange-text); }
 }
 @media (min-width: 64em) {
   .merch-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- donate ----------
+   For looks only (see index.html). The button is the flat top of a tabletop jump: an ink ramp
+   on each side, on a strip of ink ground. js/donate.js draws the rider on the canvas. */
+.donate {
+  --jump: clamp(3.25rem, 2.35rem + 3.6vw, 6rem); /* how tall the jump, and so the button, is */
+  position: relative; padding-top: clamp(6rem, 10vw, 8.5rem); overflow: hidden; overflow: clip;
+}
+.donate .section-title { max-width: 9ch; }
+.donate-jump {
+  display: grid; grid-template-columns: auto auto auto; width: max-content;
+  margin: 8rem 0 0 clamp(3.75rem, 19vw, 9.5rem); /* leaves the rider room to wait on the left */
+}
+.donate-ramp { display: block; width: calc(var(--jump) * 1.5); height: var(--jump); fill: var(--ink); margin-inline: -1px; } /* tucked under the button, so no paper shows at the join */
+.donate-btn {
+  position: relative; height: var(--jump); padding: 0 clamp(1.5rem, 4vw, 4rem);
+  border-radius: 0; touch-action: manipulation;
+  font: 900 calc(var(--jump) * 0.68)/1 var(--display); letter-spacing: 0;
+}
+.donate-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: -9px; } /* inside, so the ramps never hide it */
+.donate-btn:hover:focus-visible { outline-color: var(--paper); }
+@media (hover: none) { /* a tap shouldn't leave the button stuck in its hover colours */
+  .donate-btn:hover:not(:active) { background-size: 0% 100%; color: var(--ink); border-color: var(--orange); }
+}
+.donate-ground { position: relative; margin-top: -1px; background: var(--ink); color: var(--paper); padding-block: 1.1rem 1.5rem; }
+.donate-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media print { .donate-canvas { display: none; } }
+@media (min-width: 48em) {
+  .donate-jump { margin: clamp(9.25rem, 11vw, 10.5rem) 0 0 auto; }
+  .donate-ramp { width: calc(var(--jump) * 2.1); }
+  .donate-ground p { text-align: right; }
 }
 
 /* ---------- track info ---------- */
