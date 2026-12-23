@@ -28,7 +28,7 @@ Things to set up:
 - **Point your domain at your home or server IP.** Use a DNS A record. If your home IP changes, use a dynamic DNS service.
 - **Forward ports 80 and 443** on your router to the server.
 - **Use HTTPS.** Caddy does it automatically. With nginx, use certbot.
-- **Don't serve the hidden folders.** Leave `.git/`, `.impeccable/` and `reel/` out of the web root, or block them in the server config. On GitHub Pages, [`_config.yml`](_config.yml) already keeps `reel/` and the project notes off the site.
+- **Don't serve the hidden folders.** Leave `.git/`, `.impeccable/` and `reel/` out of the web root, or block them in the server config.
 
 To update the site, edit the files and copy them to the server again. Nothing needs restarting.
 

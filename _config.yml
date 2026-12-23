@@ -1,9 +1,0 @@
-# Settings for GitHub Pages, which publishes the site from the main branch.
-# These files stay in the repo but aren't put on irishhillsmx.com.
-# Note: the repo is public, so this doesn't make them private.
-exclude:
-  - CLAUDE.md
-  - DESIGN.md
-  - PRODUCT.md
-  - README.md
-  - reel
