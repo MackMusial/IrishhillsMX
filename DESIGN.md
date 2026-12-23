@@ -223,6 +223,8 @@ One long, low gate with "See you at the gate." lined up behind it, like riders a
 ### Donate jump
 An idea for the owners, for looks only (`js/donate.js`). The **Donate** button is the flat top of a tabletop jump: an orange block at poster scale (`3.25rem` to `6rem` tall, display type) with a curved ink ramp on each side, standing on a strip of ink ground. The reel's bike and rider wait beside it. Hovering fills the button with ink, so the jump becomes one solid shape, and the rider revs. Pressing it pops loose change out of the top, and the rider hits the ramp and clears the button: straight the first time, then a backflip, then a double. Nothing moves until you arrive, and it all stops once the rider is parked again. The focus ring sits inside the button so the ramps never hide it. With reduced motion the rider is simply parked there.
 
+It's the only thing on the site that makes a sound, and only from a press, never on arrival or hover. The engine is a big single-cylinder that follows the rider: it winds up to the lip, comes off the gas over the button (pinned through a flip), goes away through a gear change, putters back in and gives one last rev before it stops. It moves from left to right with the bike. Every coin clinks when it bounces, harder hits louder. Both are synthesized in `js/donate.js`. With reduced motion a press is one short blip of the throttle and the change.
+
 ### Merch stamp
 "Coming soon" in lit orange display type inside a thick box of the same colour, turned 3 degrees, like a rubber stamp. Use it only for a real status, and only once on the page.
 

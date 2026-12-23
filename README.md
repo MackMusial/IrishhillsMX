@@ -115,6 +115,7 @@ The **Kick in a few bucks** section, just above Contact, is there to show the ow
 
 - **To see it,** open [irishhillsmx.com/?preview=donate](https://irishhillsmx.com/?preview=donate). The address isn't secret, just not linked from anywhere.
 - **To show it to everyone,** set `showDonateButton: true` in `js/site-data.js`. Make it real first: the owners need to choose where donations are taken and what the page should say about them, and the button in `index.html` needs to become a link to that place.
+- **It makes a sound when pressed:** an engine rev and clinking coins. Nothing plays before a press. The sound is made in code, so there are no sound files or licences to look after. To make it quieter or louder, change `gain: 0.62` in `js/donate.js` (`0` is silent).
 - **To remove it,** delete the `DONATE` section from `index.html` and the file `js/donate.js`.
 
 ## Photos

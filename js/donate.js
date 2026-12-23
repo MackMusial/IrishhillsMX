@@ -4,10 +4,11 @@
 
    The Donate button is the flat top of a tabletop jump. A rider waits beside it. Point at the
    button and they rev; press it and loose change pops out while they hit the ramp and clear it.
-   Press again for a backflip, and again for a double.
+   Press again for a backflip, and again for a double. A press also makes a sound: the engine
+   follows the rider's throttle, and every coin clinks when it lands.
 
    The button, the ramps and the words are in index.html (DONATE) and work without this file.
-   With reduced motion the rider is simply parked there. To remove the idea, delete that
+   With reduced motion the rider is simply parked there, and a press only makes the sound. To remove the idea, delete that
    section and this file. */
 (function () {
   'use strict';
@@ -152,6 +153,115 @@
     ctx.restore();
   }
 
+  /* ---------- sound ----------
+     An engine and some loose change, made here from scratch, so there are no sound files.
+     Nothing plays until the button is pressed. The engine only runs while frames keep telling
+     it to: stop the loop, scroll away or switch tabs and it dies out by itself. */
+  var sound = (function () {
+    var Context = window.AudioContext || window.webkitAudioContext;
+    var ac = null, out, motor, change = [], playing = 0, lastClink = 0, nap = 0;
+    var FIRES = 40; // times a second the engine loop fires at normal speed
+
+    function node(kind, set, to) {
+      var n = ac['create' + kind]();
+      for (var k in set) { if (n[k] && n[k].setValueAtTime) n[k].value = set[k]; else n[k] = set[k]; }
+      if (to) n.connect(to);
+      return n;
+    }
+    function panner(to) { return ac.createStereoPanner ? node('StereoPanner', {}, to) : node('Gain', {}, to); }
+    function clip(seconds, fill) {
+      var b = ac.createBuffer(1, Math.round(seconds * ac.sampleRate), ac.sampleRate);
+      fill(b.getChannelData(0), ac.sampleRate);
+      return b;
+    }
+
+    // A coin: a sharp tick, then a few clear notes that don't make a chord, the high ones dying first.
+    function coin(base) {
+      return clip(0.5, function (d, rate) {
+        for (var n = 0, last = 0, dust; n < rate * 0.006; n++, last = dust) { dust = rand(-1, 1); d[n] = (dust - last) * 0.3 * Math.exp(-n / (rate * 0.0011)); }
+        [[0.62, 0.35], [1, 1], [1.014, 0.7], [1.47, 0.9], [1.93, 0.7], [2.6, 0.5]].forEach(function (note) {
+          var w = TAU * base * note[0] / rate, fade = Math.exp(-Math.pow(note[0], 0.8) / (0.052 * rate));
+          if (w > 2.8) return; // too high for this device to play
+          var twist = 2 * fade * Math.cos(w), was = 0, now = note[1] * 0.2 * Math.sin(w), next;
+          for (var i = 0; i < d.length; i++) { d[i] += now * Math.min(1, (d.length - i) / 2000); next = twist * now - fade * fade * was; was = now; now = next; }
+        });
+      });
+    }
+    // One big single-cylinder engine: a run of exhaust pulses, no two quite alike.
+    function pulses() {
+      return clip(32 / FIRES, function (d, rate) {
+        var gap = rate / FIRES, long = Math.round(rate * 0.016);
+        for (var k = 0; k < 32; k++) {
+          var from = Math.round((k + rand(-0.02, 0.02)) * gap) + d.length, hit = rand(0.78, 1.08);
+          for (var i = 0; i < long; i++) d[(from + i) % d.length] += hit * Math.min(1, i / 8) * Math.exp(-i / (rate * 0.0014)) * (0.6 + rand(-0.9, 0.9));
+        }
+        for (i = 0; i < d.length; i++) d[i] += rand(-0.02, 0.02); // chain, valves and air
+      });
+    }
+
+    function build() {
+      ac = new Context();
+      out = node('DynamicsCompressor', { threshold: -16, ratio: 6, attack: 0.003, release: 0.14 }, node('Gain', { gain: 0.62 }, ac.destination));
+      [4300, 4900, 5600, 6400].forEach(function (f) { change.push(coin(f)); });
+      // engine loop > exhaust pipe (it rings at a few pitches of its own) > overdrive > throttle > left or right
+      motor = { pan: panner(out) };
+      motor.loud = node('Gain', { gain: 0 }, motor.pan);
+      motor.open = node('BiquadFilter', { type: 'lowpass', frequency: 700, Q: 0.6 }, motor.loud);
+      var curve = new Float32Array(1025);
+      for (var i = 0; i < 1025; i++) curve[i] = Math.tanh((i / 512 - 1) * 3.2 + 0.25) - Math.tanh(0.25);
+      var hot = node('WaveShaper', { curve: curve }, node('BiquadFilter', { type: 'highpass', frequency: 80 }, motor.open));
+      motor.gas = node('Gain', { gain: 0.5 }, hot);
+      motor.loop = node('BufferSource', { buffer: pulses(), loop: true });
+      [[140, 1, 1.1], [360, 1.4, 1.3], [900, 1.5, 1.9], [1900, 1.2, 2.3], [3300, 1.4, 1.5]].forEach(function (f) {
+        motor.loop.connect(node('BiquadFilter', { type: 'bandpass', frequency: f[0], Q: f[1] }, node('Gain', { gain: f[2] }, motor.gas)));
+      });
+      motor.loop.start();
+    }
+
+    function clink(loud, side, at) {
+      if (!ac || ac.state !== 'running' || playing > 22) return;
+      var t = at || ac.currentTime;
+      if (!at) { if (t - lastClink < 0.018) return; lastClink = t; }
+      var place = panner(out), n = node('BufferSource', { buffer: change[Math.floor(Math.random() * change.length)], playbackRate: rand(0.92, 1.14) }, node('Gain', { gain: loud }, place));
+      if (place.pan) place.pan.value = side;
+      playing++;
+      n.onended = function () { playing--; place.disconnect(); };
+      n.start(t);
+    }
+
+    return {
+      // Browsers only let sound start from a press, so this is the one place it does.
+      press: function (then) {
+        if (!Context) return;
+        clearTimeout(nap);
+        try { if (!ac) build(); } catch (e) { Context = ac = null; return; } // no sound on this device: the jump still works
+        var ready = ac.resume();
+        if (ready && ready.then) ready.then(function () {
+          for (var i = 0, t = ac.currentTime; i < 7; i++, t += rand(0.018, 0.055)) clink(rand(0.3, 0.7), rand(-0.3, 0.3), t + 0.005);
+          if (then) then(ac.currentTime);
+        }, function () {});
+      },
+      clink: clink,
+      // speed: 0 ticking over, 1 flat out. gas, loud: 0 to 1. side: -1 left, 1 right.
+      engine: function (speed, gas, loud, side, at) {
+        if (!ac) return;
+        var t = at || ac.currentTime, g = motor.loud.gain;
+        motor.loop.playbackRate.setTargetAtTime(mix(0.42, 2.05, speed) * rand(0.985, 1.015), t, 0.02);
+        motor.gas.gain.setTargetAtTime(mix(0.45, 1.7, gas), t, 0.03);
+        motor.open.frequency.setTargetAtTime(mix(600, 3600, gas * 0.6 + speed * 0.4), t, 0.03);
+        if (motor.pan.pan) motor.pan.pan.setTargetAtTime(side, t, 0.05);
+        g.cancelScheduledValues(t);
+        g.setTargetAtTime(loud * 0.65, t, 0.03);
+        g.setTargetAtTime(0, t + 0.25, 0.05); // unless the next frame says otherwise
+      },
+      rest: function () { // let the last coin ring out, then switch off
+        clearTimeout(nap);
+        nap = setTimeout(function () { if (ac && ac.state === 'running') ac.suspend(); }, 1200);
+      }
+    };
+  })();
+  function side(x) { return clamp(x / W * 2 - 1, -1, 1) * 0.7; }
+
   /* ---------- dirt and loose change ---------- */
   var dirt = [], coins = [], owed = 0;
 
@@ -182,7 +292,7 @@
       var floor = height(c.x) + c.r;
       if (c.y < floor && c.vy < 0) {
         c.y = floor;
-        if (c.vy < -90) { c.vy *= -0.42; c.vx *= 0.88; c.flip *= 0.7; } // bounce
+        if (c.vy < -90) { sound.clink(clamp(-c.vy / 1100, 0.06, 0.7), side(c.x)); c.vy *= -0.42; c.vx *= 0.88; c.flip *= 0.7; } // bounce
         else { // then stand up on its edge and roll, down a ramp if it gets there
           c.vy = 0; c.flip = 0; c.turn = toward(c.turn, Math.round(c.turn / Math.PI) * Math.PI, dt, 0.07);
           c.vx -= (height(c.x + 3) - height(c.x - 3)) * 140 * dt; c.tilt += c.vx / c.r * dt;
@@ -307,6 +417,24 @@
     moveBits(dt);
   }
 
+  // What the engine is doing, heard from the press until the rider is parked again.
+  var heard = false, revs = 0;
+  function throttle(dt) {
+    if (!heard) return;
+    var want = 0.2, gas = 0.2, loud = 0, t;
+    if (phase === 'go') { want = 0.35 + 1.2 * clock; gas = loud = 1; } // winding up all the way to the lip
+    else if (phase === 'air') { // off the gas over the button, or pinned to get a flip round
+      t = clock / flight.time; loud = 0.9;
+      if (flight.turns && t < 0.4) { want = 1; gas = 0.85; } else if (t > 0.86) { want = 0.62; gas = 0.7; } else { want = 0.28; gas = 0.12; }
+    } else if (phase === 'out') { // through the gears and away
+      want = clock < 0.42 ? 0.5 + 1.1 * clock : 0.55 + 0.9 * (clock - 0.42); gas = 1;
+      loud = 1 - 0.8 * smooth((bike.x - x3) / (W + 140 * size - x3));
+    } else if (phase === 'in') { want = 0.2 + 0.3 * Math.min(1, bike.v / (V * 1.6)); gas = 0.3; loud = 0.5; }
+    else if (phase === 'wait') { if (rev > 0.2) { want = 0.95; gas = 1; } if (rev) loud = 0.75; else heard = false; }
+    revs = toward(revs, Math.min(want, 1), dt, gas > 0.5 ? 0.09 : 0.15);
+    sound.engine(revs, gas, loud, side(bike.x));
+  }
+
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -322,8 +450,9 @@
     raf = 0;
     var dt = last ? Math.min((now - last) / 1000, 0.04) : 0.016; last = now;
     step(dt / 2); step(dt / 2); // two half steps keep the springs steady on slow phones
+    throttle(dt);
     draw();
-    if (!resting()) raf = requestAnimationFrame(tick);
+    if (!resting()) raf = requestAnimationFrame(tick); else sound.rest();
   }
 
   new ResizeObserver(function () {
@@ -331,7 +460,15 @@
     if (still || phase !== 'off') settle(); // the ramps may have moved, so start from parked
     draw();
   }).observe(section);
-  if (still) return;
+  if (still) { // nothing moves, so the press is one blip of the throttle and the change
+    btn.addEventListener('click', function () {
+      sound.press(function (t) {
+        [0.3, 0.6, 0.85, 1, 0.6, 0.35, 0.2].forEach(function (r, i) { sound.engine(r, i < 4 ? 1 : 0.15, 0.85 - i * 0.08, 0, t + 0.01 + i * 0.11); });
+      });
+      sound.rest();
+    });
+    return;
+  }
 
   function revUp() { if (phase === 'wait') { rev = Math.max(rev, 2.2); kick(); } }
   btn.addEventListener('pointerenter', revUp);
@@ -339,9 +476,11 @@
   btn.addEventListener('pointerleave', function () { rev = Math.min(rev, 0.15); });
   btn.addEventListener('blur', function () { rev = Math.min(rev, 0.15); });
 
-  // Looks only. Nothing is sent, opened or saved.
+  // Looks and sounds only. Nothing is sent, opened or saved.
   btn.addEventListener('click', function () {
     popCoins(); jolt(6);
+    sound.press();
+    if (!heard) { heard = true; revs = 0.1; }
     if (phase === 'off') { bike.x = -130 * size; bike.v = V; enter('go'); clock = 1; }
     else if (phase === 'wait' || phase === 'in') { rev = 0; enter('go'); }
     else again = true; // they're mid-run: straight round for another
@@ -352,7 +491,8 @@
     onScreen = entries[entries.length - 1].isIntersecting;
     if (onScreen) { kick(); return; }
     if (raf) cancelAnimationFrame(raf);
-    raf = 0;
+    raf = 0; heard = false;
+    sound.rest();
     if (phase !== 'off') { settle(); draw(); }
   }).observe(section);
 
