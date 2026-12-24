@@ -1,6 +1,6 @@
 # IrishHillsMX reel
 
-A 15-second motion graphics reel for IrishHillsMX, built entirely in code: Canvas 2D for drawing, GSAP for easing and choreography, headless Chrome to render every frame, and ffmpeg to encode. The soundtrack is synthesized in code too.
+A 15-second motion graphics reel for IrishHillsMX, built entirely in code: Canvas 2D for drawing, GSAP for easing and choreography, headless Chrome to render every frame, and ffmpeg to encode. The soundtrack's beat is made in code too, and the bikes in it are real recordings.
 
 It ships in three cuts. Each one is laid out for its own frame shape, not cropped from another:
 
@@ -52,7 +52,7 @@ Every encode converts with the BT.709 matrix and is tagged BT.709, so browsers s
 
 ### One cue sheet for picture and sound
 
-[src/config.js](src/config.js) holds the tempo (120 BPM, so every scene boundary is a whole number of beats) and every cue time. The scenes and the score both read it. The engine sound reads the bike's physics, so its pitch drops through the slow-mo like slowed tape and screams back on the snap. To retime a moment, change it in one place.
+[src/config.js](src/config.js) holds the tempo (120 BPM, so every scene boundary is a whole number of beats) and every cue time. The scenes and the score both read it. The bikes are cut in like an editor would do it: up the ramp with the throttle closing as the wheels leave, silence in the air, off the landing, and a wind-up that cuts out in the same instant the last stamp hits. To retime a moment, change it in one place.
 
 ### The brand rules carry over from the site
 
@@ -100,10 +100,11 @@ reel/
   src/engine/              math (noise, springs, shake), easing (GSAP CustomEase), paths,
                            particles, halftone and type helpers, text-to-points
   src/scenes/              hook, track, speed (+ physics, bike), montage, resolve (+ lockup)
-  src/audio/score.js       the synthesized soundtrack (Web Audio, rendered offline)
+  src/audio/score.js       the soundtrack: a beat made in code plus real bike recordings (plain JS, no browser needed)
   src/data/track.js        the lap, loaded from assets/irish-hills-mx-track-points.json
   tools/serve.mjs          static server (repo root, so ../fonts resolves)
   tools/render.mjs         parallel headless-Chrome render -> lossless masters
+  tools/score.mjs          renders only the soundtrack, in Node
   tools/encode.mjs         masters -> deliverables (size-targeted two-pass, BT.709)
   tools/snap.mjs           contact sheets of chosen moments, for checking frames
   tools/check-track.mjs    overlay a rendered frame of the track on the layout image
@@ -116,11 +117,11 @@ reel/
 - **Words:** `COPY` in [src/config.js](src/config.js) (tagline, URL, grid words, card faces).
 - **Timing:** `CUE` in the same file. Picture and sound both follow it.
 - **A new track layout:** replace `assets/irish-hills-mx-track-points.json` (and the layout image, if you want to re-check it with `npm run check-track`). If the infield hairpin moves, update `END_AT` and `HAIRPIN` in `src/scenes/track.js`. The website keeps its own copy of the points, in the `lap-line` path in `../index.html`.
-- **Only the soundtrack:** run `npm run render:wide` to make the new score, then `node tools/encode.mjs --only sound`. It swaps the sound in the site's four files in seconds and leaves the picture untouched. The hero cut starts at the jump, so the score is turned round to start there too.
+- **Only the soundtrack:** run `npm run score` (a few seconds), then `node tools/encode.mjs --only sound`. It swaps the sound in the site's four files in seconds and leaves the picture untouched. The hero cut starts at the jump, so the score is turned round to start there too.
 - **After any change:** run `npm run render`, then `npm run encode`. The site picks up the new files in `../video/` with no other edits.
 
 ## Licenses and credits
 
 - GSAP is free under its Standard "no charge" license. puppeteer-core is Apache-2.0. The ffmpeg binary from ffmpeg-static is GPL; it's used here as a build tool, not shipped.
 - The fonts are the site's own self-hosted copies of Big Shoulders Display and Barlow (SIL Open Font License).
-- The soundtrack is generated from oscillators and noise in [src/audio/score.js](src/audio/score.js). There are no samples, so there's nothing to license.
+- The drums, bass and chords are generated in [src/audio/score.js](src/audio/score.js). The bikes are CC0 recordings, free for any use with no credit required; [assets/audio/README.md](assets/audio/README.md) says where each one came from.

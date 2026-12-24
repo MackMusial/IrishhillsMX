@@ -10,6 +10,7 @@
     "render:wide": "node tools/render.mjs --format wide",
     "render:hero": "node tools/render.mjs --format hero --no-audio",
     "render:vertical": "node tools/render.mjs --format vertical --no-audio",
+    "score": "node tools/score.mjs",
     "encode": "node tools/encode.mjs",
     "snap": "node tools/snap.mjs",
     "check-track": "node tools/check-track.mjs"

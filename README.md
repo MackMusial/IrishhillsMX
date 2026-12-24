@@ -81,7 +81,7 @@ A few things are written directly in `index.html`. Search for these headings:
 
 ## The video at the top of the page
 
-The big slot at the top of the page plays a 15-second IrishHillsMX reel. It has music and engine sounds, but it always starts muted.
+The big slot at the top of the page plays a 15-second IrishHillsMX reel. It has a beat and real dirt bike recordings, but it always starts muted.
 
 - The first thing visitors see is a still from the reel: the rider jumping in front of the sun. The video starts once the page has finished loading, so it never slows down the dates and prices.
 - Phones get a smaller, lighter copy of the video.

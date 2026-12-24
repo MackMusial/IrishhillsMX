@@ -12,7 +12,7 @@
      irishhillsmx-reel-9x16.mp4          H.264 + AAC, vertical cut for social
      irishhillsmx-reel-poster.jpg        16:9 poster (the end lockup)
      irishhillsmx-reel-9x16-cover.jpg    9:16 cover image
-     irishhillsmx-reel-score.wav         the synthesised soundtrack, loudness-normalised
+     irishhillsmx-reel-score.wav         the soundtrack, loudness-normalised
    video/  (the site, one level up)
      hero-reel.webm / hero-reel.mp4      4:3 hero cut with sound, under 4 MB
      hero-reel-720.webm / -720.mp4       lighter 960x720 30 fps version for phones
@@ -137,7 +137,7 @@ if (only.includes('hero')) {
   jpeg(resolve(CACHE, 'hero-poster.png'), resolve(SITE_VIDEO, 'hero-reel-poster-960.jpg'), { width: 960, q: 5, chroma: 'yuvj420p' });
 }
 if (only.includes('hero') || only.includes('sound')) {
-  if (!haveAudio) throw new Error('no soundtrack: run "npm run render:wide" first');
+  if (!haveAudio) throw new Error('no soundtrack: run "npm run score" first');
   console.log('soundtrack in the hero files');
   addSound(resolve(SITE_VIDEO, 'hero-reel.webm'), 96);
   addSound(resolve(SITE_VIDEO, 'hero-reel.mp4'), 128);

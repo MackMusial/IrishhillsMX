@@ -1,6 +1,4 @@
-/* Physics and clock for the speed section, kept free of drawing so the
-   soundtrack can read the same numbers (engine pitch follows the speed
-   ramp; the landing hit is the landing).
+/* Physics and clock for the speed section, kept free of drawing.
 
    SPEED RAMP. Real time t runs the reel; world time tau runs the bike.
    rate(t) = dtau/dt is 1 on the approach, eases down to 0.1 just after
@@ -125,14 +123,4 @@ export function bike(ta) {
   const lean = air ? 0.3 * Math.sin(Math.PI * clamp((ta - TAU_TO) / T_AIR)) : 0;
   const wheelAngle = x / WHEEL + (air ? 9 * (ta - TAU_TO) : ta > TAU_LAND ? 9 * T_AIR : 0);
   return { x, h, pitch, air, compress, crouch, lean, wheelAngle };
-}
-
-/** Throttle 0..1 for the engine sound: on the gas, chop off the lip, blip, full gas after landing. */
-export function throttle(ta) {
-  if (ta < TAU_TO - 0.05) return 0.9;
-  if (ta < TAU_LAND) {
-    const a = ta - TAU_TO;
-    return 0.35 + 0.5 * Math.exp(-Math.pow((a - T_AIR * 0.55) / 0.08, 2));
-  }
-  return 1;
 }

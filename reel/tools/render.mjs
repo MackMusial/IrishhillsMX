@@ -6,7 +6,7 @@
    parallel (every frame is a pure function of time, so order doesn't
    matter). Frames come back as PNGs and are written in order into ffmpeg,
    which stores a lossless RGB H.264 master in .cache/<format>.mkv. The
-   poster frame is saved as .cache/<format>-poster.png, and the synthesised
+   poster frame is saved as .cache/<format>-poster.png, and the
    score as .cache/score.wav. Then run tools/encode.mjs for the deliverables.
 
    Motion blur: 8 sub-frames per frame across a 180° shutter, 16 in the
