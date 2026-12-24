@@ -34,7 +34,7 @@ Set `CHROME_PATH` if Chrome isn't in a standard location. Any Chromium-based bro
 | `dist/irishhillsmx-reel-poster.jpg` | 16:9 poster (the end lockup) |
 | `dist/irishhillsmx-reel-9x16-cover.jpg` | 9:16 cover image |
 | `dist/irishhillsmx-reel-score.wav` | the soundtrack, normalized to −14 LUFS |
-| `../video/hero-reel.webm` / `.mp4` | the site's hero cut, silent, under 4 MB |
+| `../video/hero-reel.webm` / `.mp4` | the site's hero cut with sound (the page starts it muted), under 4 MB |
 | `../video/hero-reel-720.webm` / `.mp4` | lighter 960×720, 30 fps version for phones |
 | `../video/hero-reel-poster.jpg` / `-960.jpg` | the hero poster (desktop and phone sizes), which is also the hero cut's first frame |
 
@@ -116,6 +116,7 @@ reel/
 - **Words:** `COPY` in [src/config.js](src/config.js) (tagline, URL, grid words, card faces).
 - **Timing:** `CUE` in the same file. Picture and sound both follow it.
 - **A new track layout:** replace `assets/irish-hills-mx-track-points.json` (and the layout image, if you want to re-check it with `npm run check-track`). If the infield hairpin moves, update `END_AT` and `HAIRPIN` in `src/scenes/track.js`. The website keeps its own copy of the points, in the `lap-line` path in `../index.html`.
+- **Only the soundtrack:** run `npm run render:wide` to make the new score, then `node tools/encode.mjs --only sound`. It swaps the sound in the site's four files in seconds and leaves the picture untouched. The hero cut starts at the jump, so the score is turned round to start there too.
 - **After any change:** run `npm run render`, then `npm run encode`. The site picks up the new files in `../video/` with no other edits.
 
 ## Licenses and credits

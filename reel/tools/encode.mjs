@@ -1,6 +1,9 @@
 /* Encode the deliverables from the lossless masters (run tools/render.mjs first).
 
-     node tools/encode.mjs [--only wide,vertical,hero]
+     node tools/encode.mjs [--only wide,vertical,hero,sound]
+
+   "sound" only swaps the soundtrack in the site's hero files and leaves the
+   picture exactly as it is, so it takes seconds. "hero" includes it.
 
    reel/dist/
      irishhillsmx-reel-16x9.mp4          H.264 + AAC, high quality: uploads, portfolio
@@ -11,16 +14,17 @@
      irishhillsmx-reel-9x16-cover.jpg    9:16 cover image
      irishhillsmx-reel-score.wav         the synthesised soundtrack, loudness-normalised
    video/  (the site, one level up)
-     hero-reel.webm / hero-reel.mp4      4:3 hero cut, silent, under 4 MB
+     hero-reel.webm / hero-reel.mp4      4:3 hero cut with sound, under 4 MB
      hero-reel-720.webm / -720.mp4       lighter 960x720 30 fps version for phones
      hero-reel-poster.jpg / -960.jpg     first frame of the hero cut (the jump), desktop / phone
 
    Colour: the masters are RGB; every encode converts with the BT.709
    matrix and is tagged BT.709, so browsers show the site's hex colours. */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, statSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, statSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
 import ffmpegPath from 'ffmpeg-static';
+import { FORMATS } from '../src/config.js';
 
 const CACHE = resolve('.cache');
 const DIST = resolve('dist');
@@ -85,6 +89,20 @@ function toSize(src, out, codec, { vf = '', fps = 60, budget = TARGET } = {}) {
   throw new Error(`${out} would not fit under ${LIMIT} bytes`);
 }
 
+/** The site's hero files get the soundtrack without touching the picture. The hero cut starts
+    at the jump (FORMATS.hero.loopStart), so the score is turned round to start there too. It
+    sits 2 dB under the social cuts: on a web page it comes in at full level on one tap. */
+function addSound(file, kbps) {
+  const start = FORMATS.hero.loopStart;
+  const temp = file.replace(/(\.\w+)$/, '.sound$1');
+  ff(['-i', file, '-i', scoreOut,
+    '-filter_complex', `[1:a]asplit[p][q];[p]atrim=${start}:${DURATION},asetpts=PTS-STARTPTS[b];[q]atrim=0:${start},asetpts=PTS-STARTPTS[a];[b][a]concat=n=2:v=0:a=1,volume=-2dB[s]`,
+    '-map', '0:v', '-map', '[s]', '-c:v', 'copy', ...(file.endsWith('.webm') ? ['-c:a', 'libopus'] : ['-c:a', 'aac', '-movflags', '+faststart']), '-b:a', `${kbps}k`, temp]);
+  if (statSync(temp).size >= LIMIT) throw new Error(`${file} is over ${LIMIT} bytes with sound`);
+  renameSync(temp, file);
+  console.log(`  ${file}  ${mb(file)}  (sound: ${kbps} kb/s)`);
+}
+
 /** Share images stay at high quality (q3, 4:4:4); the site's posters are tuned for LCP (4:2:0, ~60-140 KB). */
 function jpeg(png, out, { width = 0, q = 3, chroma = 'yuvj444p' } = {}) {
   ff(['-i', png, ...(width ? ['-vf', `scale=${width}:-2:flags=lanczos`] : []), '-q:v', String(q), '-pix_fmt', chroma, out]);
@@ -117,4 +135,12 @@ if (only.includes('hero')) {
   toSize(src, resolve(SITE_VIDEO, 'hero-reel-720.mp4'), 'h264', { vf: small, fps: 30, budget: 1_500_000 });
   jpeg(resolve(CACHE, 'hero-poster.png'), resolve(SITE_VIDEO, 'hero-reel-poster.jpg'), { q: 4, chroma: 'yuvj420p' });
   jpeg(resolve(CACHE, 'hero-poster.png'), resolve(SITE_VIDEO, 'hero-reel-poster-960.jpg'), { width: 960, q: 5, chroma: 'yuvj420p' });
+}
+if (only.includes('hero') || only.includes('sound')) {
+  if (!haveAudio) throw new Error('no soundtrack: run "npm run render:wide" first');
+  console.log('soundtrack in the hero files');
+  addSound(resolve(SITE_VIDEO, 'hero-reel.webm'), 96);
+  addSound(resolve(SITE_VIDEO, 'hero-reel.mp4'), 128);
+  addSound(resolve(SITE_VIDEO, 'hero-reel-720.webm'), 72);
+  addSound(resolve(SITE_VIDEO, 'hero-reel-720.mp4'), 96);
 }

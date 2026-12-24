@@ -379,18 +379,20 @@
      Starts only after the page has loaded, so the video never competes with the
      page for bandwidth. Reduced motion or Data Saver: the poster stays, and the
      button offers Play. It can always be paused (WCAG 2.2.2), and it pauses
-     itself while scrolled out of view. If the video can't load at all (a browser
+     itself while it's scrolled out of view or in a tab nobody is looking at. It
+     always starts muted: browsers insist on that, and so do people. If the video can't load at all (a browser
      that can't play it, or the page opened as a file instead of from a server),
-     the poster stays and the button goes away. */
+     the poster stays and the buttons go away. */
   (function heroReel() {
     var fig = $('[data-hero-reel]');
     var video = fig && $('video', fig);
-    var btn = fig && $('[data-reel-toggle]', fig);
-    if (!video || !btn || typeof video.play !== 'function') return;
-    var label = $('[data-reel-label]', btn);
+    var controls = fig && $('[data-reel-controls]', fig);
+    if (!video || !controls || typeof video.play !== 'function') return;
+    var btn = $('[data-reel-toggle]', controls), label = $('[data-reel-label]', btn);
+    var soundBtn = $('[data-reel-sound]', controls), soundLabel = $('[data-reel-sound-label]', soundBtn);
     var saveData = !!(navigator.connection && navigator.connection.saveData);
     var held = reduceMotion || saveData; // true while the visitor (or their settings) wants it stopped
-    var offscreen = false;
+    var inView = true, away = false; // away: paused by us because nobody can see it
 
     function show(playing) {
       fig.setAttribute('data-state', playing ? 'playing' : 'paused');
@@ -399,13 +401,26 @@
     function play() {
       var p = video.play();
       // autoplay can still be refused (iOS Low Power Mode): fall back to the Play button
-      if (p && p.catch) p.catch(function () { held = true; show(false); });
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'AbortError') return; // paused again before it got going
+        if (!video.muted) { video.muted = true; play(); return; } // or it's only the sound that was refused
+        held = true; show(false);
+      });
       // Asked to play, and a moment later there's still no file it can use
       setTimeout(function () { if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable(); }, 1500);
     }
     video.addEventListener('playing', function () { fig.classList.add('has-frames'); show(true); });
-    video.addEventListener('pause', function () { if (!offscreen) show(false); });
-    function unavailable() { held = true; btn.hidden = true; }
+    video.addEventListener('pause', function () { if (!away) show(false); });
+    video.addEventListener('volumechange', function () {
+      fig.setAttribute('data-sound', video.muted ? 'off' : 'on');
+      soundLabel.textContent = video.muted ? 'Unmute' : 'Mute';
+    });
+    soundBtn.addEventListener('click', function () { video.muted = !video.muted; });
+    // Some browsers (VS Code's, for one) play the MP4's picture but can't play its sound. No button there, not a dead one.
+    video.addEventListener('loadedmetadata', function () {
+      soundBtn.hidden = /\.mp4$/.test(video.currentSrc) && !video.canPlayType('audio/mp4; codecs="mp4a.40.2"');
+    });
+    function unavailable() { held = true; controls.hidden = true; }
     btn.addEventListener('click', function () {
       if (video.error) video.load(); // it broke off part-way: fetch it again
       if (video.paused || video.error) { held = false; play(); }
@@ -413,7 +428,7 @@
     });
     video.addEventListener('error', function () { show(false); });
     show(false);
-    btn.hidden = false;
+    controls.hidden = false;
     // The browser tries each <source> in order, so an error on the last one means none of them work.
     var sources = $all('source', video);
     if (sources.length) sources[sources.length - 1].addEventListener('error', unavailable);
@@ -422,12 +437,14 @@
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start);
 
+    function look() {
+      var seen = inView && !document.hidden;
+      if (!seen && !video.paused) { away = true; video.pause(); }
+      else if (seen && away) { away = false; if (!held) play(); }
+    }
+    document.addEventListener('visibilitychange', look);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        var visible = entries[0].isIntersecting;
-        if (!visible && !video.paused) { offscreen = true; video.pause(); }
-        else if (visible && offscreen) { offscreen = false; if (!held) play(); }
-      }).observe(fig);
+      new IntersectionObserver(function (entries) { inView = entries[entries.length - 1].isIntersecting; look(); }).observe(fig);
     }
   })();
 
