@@ -28,5 +28,5 @@ The reel moves from kinetic type to the real track layout (a lap traced over sat
 - **Consistent light direction:** rim light, hard print shadows, cast shadow and shading all from one sun.
 - **Seamless loop:** the next loop's first slam starts in the last frames, so the 15 s → 0 s point is a cut on action.
 - **Responsive motion design:** three formats laid out per frame shape, with safe areas for social UI.
-- **Procedural sound design:** drums, bass, and an engine whose pitch follows the speed ramp, all synthesized and in sync with the cue sheet.
+- **Sound design:** drums, bass and chords generated sample by sample in JavaScript, with real dirt bike recordings cut in, all placed from the same cue sheet as the picture.
 - **Delivery engineering:** lossless RGB masters, size-targeted two-pass H.264 and VP9, BT.709 color tagging, and loudness normalization to −14 LUFS.

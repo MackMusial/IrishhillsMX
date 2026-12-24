@@ -400,11 +400,15 @@ main { overflow-x: clip; }
    a frame of its own, then covers the poster for good, paused or playing. */
 .hero-reel-video { opacity: 0; }
 .hero-reel.has-frames .hero-reel-video { opacity: 1; }
-/* Pause/Play: an ink button in the corner, the same squared, condensed-label
+/* Mute and Pause/Play: ink buttons in the corner, the same squared, condensed-label
    button as the rest of the site, with the squeegee fill pulled across on hover. */
-.reel-toggle {
+.reel-controls {
   position: absolute; z-index: 1;
   right: clamp(0.75rem, 2.4vw, 1.5rem); bottom: clamp(0.75rem, 2.4vw, 1.5rem);
+  display: flex; gap: 0.5rem;
+}
+.reel-controls[hidden], .reel-toggle[hidden] { display: none; }
+.reel-toggle {
   display: inline-flex; align-items: center; gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.55rem 1rem 0.5rem 0.8rem;
@@ -418,17 +422,21 @@ main { overflow-x: clip; }
   cursor: pointer;
   transition: background-size 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.reel-toggle[hidden] { display: none; }
-.reel-toggle:hover {
-  background-size: 100% 100%;
-  color: var(--ink);
-  transition: background-size 0.32s var(--ease-out), color 0.2s var(--ease-out) 0.08s;
+@media (hover: hover) { /* on a touch screen it would stay filled after a tap */
+  .reel-toggle:hover {
+    background-size: 100% 100%;
+    color: var(--ink);
+    transition: background-size 0.32s var(--ease-out), color 0.2s var(--ease-out) 0.08s;
+  }
 }
 .reel-toggle:active { transform: translateY(1px); }
 .reel-toggle:focus-visible { outline-color: var(--orange-lit); }
 .reel-toggle .icon { width: 1.15em; height: 1.15em; }
 .hero-reel[data-state="playing"] .icon-play,
-.hero-reel:not([data-state="playing"]) .icon-pause { display: none; }
+.hero-reel:not([data-state="playing"]) .icon-pause,
+.hero-reel:not([data-state="playing"]) .reel-sound, /* nothing to hear while it's paused */
+.hero-reel[data-sound="on"] .icon-muted,
+.hero-reel:not([data-sound="on"]) .icon-heard { display: none; }
 
 /* ---------- full-field ink sections ---------- */
 .section-green { background: var(--green); color: var(--paper); }

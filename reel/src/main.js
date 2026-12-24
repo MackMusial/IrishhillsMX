@@ -68,7 +68,7 @@ function preview(reel, canvas) {
   let playing = !q.get('t');
   let last = performance.now();
 
-  // optional sound: the same synthesised score the renderer muxes in, kept in sync with t
+  // optional sound: the same score the renderer muxes in, kept in sync with t
   const soundBox = document.getElementById('sound');
   let ac = null, buffer = null, src = null;
   async function syncSound() {

@@ -114,7 +114,8 @@
            The poster image (the jump, which is also the video's first frame) shows first; the
            video starts after the page has loaded and covers it from its first frame on.
            Visitors who prefer reduced motion, or have Data Saver on, keep the poster and get a
-           Play button. Phones load the lighter 720 files and the 960px poster. -->
+           Play button. Phones load the lighter 720 files and the 960px poster.
+           The files have a soundtrack, but it always starts muted; Unmute turns it on. -->
       <figure class="hero-print hero-reel" data-hero-reel>
         <img class="hero-reel-poster" src="video/hero-reel-poster.jpg"
              srcset="video/hero-reel-poster-960.jpg 960w, video/hero-reel-poster.jpg 1440w"
@@ -122,17 +123,23 @@
              width="1440" height="1080" alt="" fetchpriority="high">
         <video class="hero-reel-video" muted loop playsinline preload="none" disablepictureinpicture
                width="1440" height="1080" aria-hidden="true">
-          <source src="video/hero-reel-720.webm" type='video/webm; codecs="vp9"' media="(max-width: 47.99em)">
+          <source src="video/hero-reel-720.webm" type='video/webm; codecs="vp9, opus"' media="(max-width: 47.99em)">
           <source src="video/hero-reel-720.mp4" type="video/mp4" media="(max-width: 47.99em)">
-          <source src="video/hero-reel.webm" type='video/webm; codecs="vp9"'>
+          <source src="video/hero-reel.webm" type='video/webm; codecs="vp9, opus"'>
           <source src="video/hero-reel.mp4" type="video/mp4">
         </video>
-        <button class="reel-toggle" type="button" data-reel-toggle hidden>
-          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
-          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
-          <span data-reel-label>Play reel</span>
-        </button>
-        <figcaption class="visually-hidden">A 15-second IrishHillsMX reel: the name slams in, the track map draws itself, a rider jumps in front of the sun, and the logo stamps in with "See you at the gate."</figcaption>
+        <div class="reel-controls" data-reel-controls hidden>
+          <button class="reel-toggle reel-sound" type="button" data-reel-sound>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5H7l5 4v-13l-5 4Z"/><path class="icon-muted" d="m16 9.5 5 5M21 9.5l-5 5"/><path class="icon-heard" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+            <span><span data-reel-sound-label>Unmute</span><span class="visually-hidden"> reel</span></span>
+          </button>
+          <button class="reel-toggle" type="button" data-reel-toggle>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
+            <span data-reel-label>Play reel</span>
+          </button>
+        </div>
+        <figcaption class="visually-hidden">A 15-second IrishHillsMX reel: the name slams in, the track map draws itself, a rider jumps in front of the sun, and the logo stamps in with "See you at the gate." It has music and dirt bike sounds, muted until you turn them on.</figcaption>
       </figure>
 
       <!-- Filled in from js/site-data.js: this season's five dates, next one circled -->

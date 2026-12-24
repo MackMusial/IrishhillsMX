@@ -81,11 +81,12 @@ A few things are written directly in `index.html`. Search for these headings:
 
 ## The video at the top of the page
 
-The big slot at the top of the page plays a 15-second IrishHillsMX reel. It has no sound.
+The big slot at the top of the page plays a 15-second IrishHillsMX reel. It has a beat and real dirt bike recordings, but it always starts muted.
 
 - The first thing visitors see is a still from the reel: the rider jumping in front of the sun. The video starts once the page has finished loading, so it never slows down the dates and prices.
 - Phones get a smaller, lighter copy of the video.
-- A **Pause reel** button sits in the corner of the video. The video also pauses by itself when it's scrolled out of view.
+- An **Unmute** button and a **Pause reel** button sit in the corner of the video. The video also pauses by itself, sound included, when it's scrolled out of view or the visitor switches tabs.
+- In VS Code's built-in browser there's no **Unmute** button, because that browser can't play the sound. Use Chrome, Edge or Safari to hear it.
 - Visitors who have asked their device for reduced motion, or have Data Saver turned on, see the still with a **Play reel** button instead.
 - If a browser can't load the video at all, the still stays and the button is hidden.
 
